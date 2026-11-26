@@ -1,0 +1,4566 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Bible Quiz Duel — Test • Challenge • Grow</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Cinzel:wght@700;800&family=Noto+Sans+Telugu:wght@400;600;700&family=Plus+Jakarta+Sans:wght@400;500;600;700&display=swap" rel="stylesheet" />
+  <style>
+:root {
+  --bg-deep: #09132e;
+  --bg-royal: #11224d;
+  --bg-card: rgba(19, 39, 88, 0.92);
+  --border-gold: rgba(245, 185, 66, 0.35);
+  --gold: #f5b942;
+  --gold-hover: #ffca5c;
+  --gold-text: #1b1302;
+  --text-light: #f8fafc;
+  --text-muted: #a5b4d4;
+  --green: #22c55e;
+  --red: #ef4444;
+  --radius: 16px;
+  --font-display: 'Cinzel', Georgia, serif;
+  --font-sans: 'Plus Jakarta Sans', 'Noto Sans Telugu', system-ui, -apple-system, sans-serif;
+}
+
+* {
+  box-sizing: border-box;
+  margin: 0;
+  padding: 0;
+}
+
+body {
+  font-family: var(--font-sans);
+  background: radial-gradient(circle at top, #1b3678 0%, var(--bg-deep) 70%);
+  color: var(--text-light);
+  min-height: 100vh;
+  line-height: 1.5;
+  -webkit-font-smoothing: antialiased;
+}
+
+.app-shell {
+  max-width: 960px;
+  margin: 0 auto;
+  min-height: 100vh;
+  padding: 16px;
+  display: flex;
+  flex-direction: column;
+}
+
+.screen {
+  display: none;
+  flex: 1;
+  flex-direction: column;
+  animation: fadeIn 0.25s ease;
+}
+
+.screen.active {
+  display: flex;
+}
+
+@keyframes fadeIn {
+  from { opacity: 0; transform: translateY(6px); }
+  to { opacity: 1; transform: translateY(0); }
+}
+
+.hidden { display: none !important; }
+
+/* Typography & Branding */
+.brand-title {
+  font-family: var(--font-display);
+  font-size: clamp(1.75rem, 4vw, 2.5rem);
+  color: var(--gold);
+  text-shadow: 0 2px 12px rgba(245, 185, 66, 0.3);
+  letter-spacing: 0.5px;
+}
+
+.brand-title.sm { font-size: 1.5rem; }
+
+.brand-tagline {
+  color: #fde68a;
+  font-weight: 600;
+  letter-spacing: 1.5px;
+  text-transform: uppercase;
+  font-size: 0.85rem;
+}
+
+.muted-text { color: var(--text-muted); }
+.muted-text.sm { font-size: 0.85rem; }
+.text-green { color: var(--green); }
+.text-gold { color: var(--gold); }
+.text-red { color: #f87171; }
+
+/* Cards & Surfaces */
+.card-navy {
+  background: var(--bg-card);
+  border: 1px solid var(--border-gold);
+  border-radius: var(--radius);
+  padding: 24px;
+  box-shadow: 0 12px 32px rgba(0, 0, 0, 0.35);
+}
+
+.emblem-crest {
+  width: 72px;
+  height: 72px;
+  margin: 0 auto 14px;
+  border-radius: 50%;
+  background: linear-gradient(135deg, #fde68a, var(--gold));
+  color: var(--gold-text);
+  display: grid;
+  place-items: center;
+  font-size: 2rem;
+  font-weight: 800;
+  box-shadow: 0 0 24px rgba(245, 185, 66, 0.45);
+}
+
+.emblem-crest.small {
+  width: 52px;
+  height: 52px;
+  font-size: 1.4rem;
+}
+
+/* Buttons */
+.btn {
+  border: none;
+  border-radius: 12px;
+  padding: 13px 20px;
+  font-family: inherit;
+  font-weight: 700;
+  font-size: 1rem;
+  cursor: pointer;
+  transition: transform 0.12s ease, background 0.15s ease, opacity 0.15s ease;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 8px;
+}
+
+.btn:active:not(:disabled) { transform: scale(0.98); }
+.btn:disabled { opacity: 0.5; cursor: not-allowed; }
+.full-width { width: 100%; }
+
+.btn-gold {
+  background: linear-gradient(180deg, #ffd166 0%, var(--gold) 100%);
+  color: var(--gold-text);
+  box-shadow: 0 4px 14px rgba(245, 185, 66, 0.35);
+}
+.btn-gold:hover:not(:disabled) { background: var(--gold-hover); }
+
+.btn-google {
+  background: #ffffff;
+  color: #1e293b;
+}
+.btn-google:hover:not(:disabled) { background: #f1f5f9; }
+.google-g {
+  font-weight: 800;
+  color: #2563eb;
+  font-size: 1.1rem;
+}
+
+.btn-danger {
+  background: rgba(239, 68, 68, 0.18);
+  border: 1px solid var(--red);
+  color: #fca5a5;
+}
+.btn-danger:hover { background: var(--red); color: #fff; }
+
+/* Splash Screen */
+#screen-splash {
+  justify-content: center;
+  align-items: center;
+  text-align: center;
+}
+
+.splash-card { max-width: 420px; width: 100%; padding: 32px 20px; }
+
+.loader-wrap { margin-top: 28px; }
+.spinner {
+  width: 36px;
+  height: 36px;
+  margin: 0 auto 12px;
+  border: 3px solid rgba(245, 185, 66, 0.25);
+  border-top-color: var(--gold);
+  border-radius: 50%;
+  animation: spin 0.8s linear infinite;
+}
+@keyframes spin { to { transform: rotate(360deg); } }
+
+/* Auth Screen */
+#screen-auth { justify-content: center; align-items: center; }
+.auth-container { max-width: 440px; width: 100%; }
+.auth-header { text-align: center; margin-bottom: 20px; }
+
+.divider {
+  text-align: center;
+  margin: 18px 0;
+  position: relative;
+  font-size: 0.75rem;
+  color: var(--text-muted);
+}
+.divider::before, .divider::after {
+  content: "";
+  position: absolute;
+  top: 50%;
+  width: 28%;
+  height: 1px;
+  background: rgba(255, 255, 255, 0.15);
+}
+.divider::before { left: 0; }
+.divider::after { right: 0; }
+
+.auth-tabs {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  background: rgba(9, 19, 46, 0.7);
+  padding: 4px;
+  border-radius: 10px;
+  margin-bottom: 16px;
+}
+
+.tab-btn {
+  background: transparent;
+  border: none;
+  color: var(--text-muted);
+  padding: 9px;
+  border-radius: 8px;
+  font-weight: 600;
+  cursor: pointer;
+}
+.tab-btn.active {
+  background: var(--gold);
+  color: var(--gold-text);
+}
+
+.form-group { margin-bottom: 14px; }
+.form-group label {
+  display: block;
+  font-size: 0.85rem;
+  margin-bottom: 6px;
+  color: #cbd5e1;
+}
+.form-group input, .select-input {
+  width: 100%;
+  padding: 12px 14px;
+  border-radius: 10px;
+  border: 1px solid rgba(255, 255, 255, 0.2);
+  background: rgba(9, 19, 46, 0.85);
+  color: #fff;
+  font-size: 1rem;
+  font-family: inherit;
+}
+.form-group input:focus, .select-input:focus {
+  outline: none;
+  border-color: var(--gold);
+}
+
+.password-wrap { position: relative; }
+.icon-btn {
+  position: absolute;
+  right: 10px;
+  top: 50%;
+  transform: translateY(-50%);
+  background: none;
+  border: none;
+  color: var(--text-muted);
+  cursor: pointer;
+  font-size: 1.1rem;
+}
+
+.form-error {
+  background: rgba(239, 68, 68, 0.15);
+  border: 1px solid var(--red);
+  color: #fecaca;
+  padding: 10px 12px;
+  border-radius: 8px;
+  font-size: 0.88rem;
+  margin-bottom: 14px;
+}
+
+/* Dashboard */
+.top-bar, .sub-header {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding: 8px 0 18px;
+}
+
+.user-pill {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  background: var(--bg-card);
+  border: 1px solid var(--border-gold);
+  padding: 6px 14px 6px 6px;
+  border-radius: 999px;
+  cursor: pointer;
+}
+
+.avatar-sm {
+  width: 38px;
+  height: 38px;
+  border-radius: 50%;
+  border: 2px solid var(--gold);
+  object-fit: cover;
+  background: #1e3a8a;
+}
+
+.avatar-lg {
+  width: 76px;
+  height: 76px;
+  border-radius: 50%;
+  border: 3px solid var(--gold);
+  margin-bottom: 10px;
+  object-fit: cover;
+}
+
+.user-name { font-weight: 700; font-size: 0.95rem; }
+.user-sub { font-size: 0.75rem; color: var(--gold); }
+
+.top-actions { display: flex; gap: 10px; }
+.icon-circle-btn, .btn-back {
+  width: 42px;
+  height: 42px;
+  border-radius: 50%;
+  border: 1px solid var(--border-gold);
+  background: var(--bg-card);
+  color: var(--text-light);
+  font-size: 1.15rem;
+  cursor: pointer;
+  display: grid;
+  place-items: center;
+}
+
+.hero-banner {
+  text-align: center;
+  padding: 20px 12px 28px;
+}
+
+.mode-grid {
+  display: grid;
+  grid-template-columns: repeat(2, 1fr);
+  gap: 16px;
+}
+
+.action-tile {
+  border: 1px solid rgba(255, 255, 255, 0.18);
+  border-radius: 18px;
+  padding: 24px 18px;
+  text-align: center;
+  color: #fff;
+  cursor: pointer;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 8px;
+  transition: transform 0.15s ease, border-color 0.15s ease;
+}
+
+.action-tile:hover {
+  transform: translateY(-3px);
+  border-color: var(--gold);
+}
+
+.tile-blue { background: linear-gradient(145deg, #1d4ed8, #1e3a8a); }
+.tile-purple { background: linear-gradient(145deg, #6d28d9, #3b0764); }
+.tile-teal { background: linear-gradient(145deg, #0d9488, #115e59); }
+.tile-amber { background: linear-gradient(145deg, #d97706, #92400e); }
+
+.tile-icon { font-size: 2.3rem; }
+.tile-title { font-weight: 700; font-size: 1.15rem; }
+.tile-desc { font-size: 0.82rem; color: rgba(255, 255, 255, 0.85); }
+
+/* Stats & Settings */
+.content-wrap { display: flex; flex-direction: column; gap: 16px; }
+.profile-hero { text-align: center; }
+
+.stats-grid {
+  display: grid;
+  grid-template-columns: repeat(2, 1fr);
+  gap: 12px;
+}
+
+.stat-box {
+  background: var(--bg-card);
+  border: 1px solid var(--border-gold);
+  border-radius: 14px;
+  padding: 16px;
+  text-align: center;
+}
+.stat-val { display: block; font-size: 1.65rem; font-weight: 800; }
+.stat-lbl { font-size: 0.82rem; color: var(--text-muted); }
+
+.section-heading { font-size: 1.05rem; margin-bottom: 12px; color: var(--gold); }
+.empty-state { text-align: center; color: var(--text-muted); padding: 18px 0; font-size: 0.9rem; }
+
+.setting-row {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+  padding: 14px 0;
+  border-bottom: 1px solid rgba(255, 255, 255, 0.1);
+}
+.setting-row:last-child { border-bottom: none; }
+.select-input { width: auto; min-width: 165px; }
+
+/* Toggle Switch */
+.switch { position: relative; display: inline-block; width: 48px; height: 26px; flex-shrink: 0; }
+.switch input { opacity: 0; width: 0; height: 0; }
+.slider {
+  position: absolute; cursor: pointer; inset: 0;
+  background-color: #334155; border-radius: 999px; transition: 0.2s;
+}
+.slider::before {
+  position: absolute; content: ""; height: 20px; width: 20px;
+  left: 3px; bottom: 3px; background-color: white; border-radius: 50%; transition: 0.2s;
+}
+input:checked + .slider { background-color: var(--green); }
+input:checked + .slider::before { transform: translateX(22px); }
+
+/* Toast & Offline */
+.offline-banner {
+  background: var(--red);
+  color: #fff;
+  text-align: center;
+  padding: 8px;
+  border-radius: 8px;
+  font-size: 0.85rem;
+  font-weight: 600;
+  margin-bottom: 10px;
+}
+
+.toast-container {
+  position: fixed;
+  bottom: 20px;
+  left: 50%;
+  transform: translateX(-50%);
+  z-index: 999;
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+}
+
+.toast {
+  background: #0f172a;
+  border: 1px solid var(--gold);
+  color: #fff;
+  padding: 10px 18px;
+  border-radius: 999px;
+  font-size: 0.9rem;
+  box-shadow: 0 8px 24px rgba(0,0,0,0.4);
+}
+
+@media (max-width: 540px) {
+  .mode-grid { grid-template-columns: 1fr; }
+}
+
+/* S04: Choose Game Mode */
+.mode-cards-wrap {
+  display: grid;
+  grid-template-columns: repeat(2, 1fr);
+  gap: 20px;
+  margin-top: 12px;
+}
+
+.mode-choice-card {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  text-align: center;
+  gap: 14px;
+  padding: 32px 24px;
+}
+
+.mode-choice-icon {
+  width: 80px;
+  height: 80px;
+  border-radius: 50%;
+  background: rgba(59, 130, 246, 0.18);
+  border: 2px solid var(--border-gold);
+  display: grid;
+  place-items: center;
+  font-size: 2.5rem;
+}
+
+/* S07: Bot Introduction */
+.bot-intro-wrap {
+  max-width: 520px;
+  margin: 20px auto;
+  text-align: center;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 16px;
+  padding: 36px 28px;
+}
+
+.bot-avatar-ring {
+  padding: 6px;
+  border-radius: 50%;
+  background: linear-gradient(135deg, var(--gold), #3b82f6);
+  box-shadow: 0 0 28px rgba(245, 185, 66, 0.4);
+}
+
+.avatar-xl {
+  width: 110px;
+  height: 110px;
+  border-radius: 50%;
+  display: block;
+  background: #0f172a;
+}
+
+.bot-title-row {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+}
+
+.bot-name {
+  font-size: 1.9rem;
+  font-family: var(--font-display);
+  color: #fff;
+}
+
+.diff-badge {
+  padding: 4px 12px;
+  border-radius: 999px;
+  font-size: 0.8rem;
+  font-weight: 800;
+  text-transform: uppercase;
+}
+.diff-easy { background: rgba(34, 197, 94, 0.2); color: #4ade80; border: 1px solid #22c55e; }
+.diff-medium { background: rgba(245, 185, 66, 0.2); color: var(--gold); border: 1px solid var(--gold); }
+.diff-hard { background: rgba(239, 68, 68, 0.2); color: #f87171; border: 1px solid #ef4444; }
+
+.bot-desc {
+  color: #cbd5e1;
+  max-width: 380px;
+  font-size: 1rem;
+}
+
+.btn-lg {
+  padding: 14px 36px;
+  font-size: 1.1rem;
+}
+
+/* S08: Select 10 Questions */
+.selection-toolbar {
+  padding: 14px 16px;
+  margin-bottom: 14px;
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+}
+
+.chips-scroll {
+  display: flex;
+  gap: 8px;
+  overflow-x: auto;
+  padding-bottom: 4px;
+  scrollbar-width: thin;
+}
+
+.chip-btn {
+  white-space: nowrap;
+  border: 1px solid rgba(255, 255, 255, 0.2);
+  background: rgba(9, 19, 46, 0.75);
+  color: var(--text-muted);
+  padding: 7px 14px;
+  border-radius: 999px;
+  font-size: 0.85rem;
+  font-weight: 600;
+  cursor: pointer;
+}
+.chip-btn.active {
+  background: var(--gold);
+  color: var(--gold-text);
+  border-color: var(--gold);
+}
+
+.search-box input {
+  width: 100%;
+  padding: 10px 14px;
+  border-radius: 10px;
+  border: 1px solid rgba(255, 255, 255, 0.2);
+  background: rgba(9, 19, 46, 0.9);
+  color: #fff;
+  font-size: 0.95rem;
+}
+
+.selection-layout {
+  display: grid;
+  grid-template-columns: 1fr 240px;
+  gap: 16px;
+  flex: 1;
+  min-height: 0;
+}
+
+.question-list-panel {
+  display: flex;
+  flex-direction: column;
+  padding: 16px;
+  gap: 12px;
+}
+
+.question-select-list {
+  max-height: 430px;
+  overflow-y: auto;
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+  padding-right: 4px;
+}
+
+.q-select-item {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+  background: #f8fafc;
+  color: #0f172a;
+  padding: 12px 14px;
+  border-radius: 12px;
+  border: 2px solid transparent;
+  cursor: pointer;
+  transition: border-color 0.15s ease, transform 0.1s ease;
+}
+
+.q-select-item:hover {
+  border-color: #93c5fd;
+}
+
+.q-select-item.selected {
+  background: #ecfdf5;
+  border-color: var(--green);
+}
+
+.q-item-left {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  flex: 1;
+}
+
+.q-check {
+  width: 24px;
+  height: 24px;
+  border-radius: 50%;
+  border: 2px solid #94a3b8;
+  display: grid;
+  place-items: center;
+  font-size: 0.85rem;
+  color: transparent;
+  flex-shrink: 0;
+}
+
+.q-select-item.selected .q-check {
+  background: var(--green);
+  border-color: var(--green);
+  color: #fff;
+}
+
+.q-item-text {
+  font-weight: 600;
+  font-size: 0.94rem;
+}
+
+.q-item-meta {
+  font-size: 0.75rem;
+  font-weight: 700;
+  color: #1d4ed8;
+  background: #dbeafe;
+  padding: 4px 10px;
+  border-radius: 999px;
+  white-space: nowrap;
+}
+
+.selection-footer-Left {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 10px;
+  padding-top: 6px;
+}
+
+.btn-purple {
+  background: linear-gradient(135deg, #7c3aed, #5b21b6);
+  color: #fff;
+  padding: 10px 18px;
+  font-size: 0.9rem;
+}
+
+.btn-outline-sm {
+  background: transparent;
+  border: 1px solid rgba(255, 255, 255, 0.25);
+  color: var(--text-muted);
+  padding: 9px 14px;
+  font-size: 0.85rem;
+}
+
+.selection-summary-panel {
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+  align-items: center;
+  text-align: center;
+  padding: 22px 16px;
+}
+
+.counter-box {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 8px;
+}
+
+.counter-label {
+  font-size: 0.95rem;
+  color: var(--text-muted);
+}
+
+.counter-value {
+  font-size: 2.2rem;
+  font-weight: 800;
+  color: #fff;
+}
+
+.status-circle {
+  width: 54px;
+  height: 54px;
+  border-radius: 50%;
+  background: rgba(255, 255, 255, 0.1);
+  border: 2px solid var(--border-gold);
+  display: grid;
+  place-items: center;
+  font-weight: 800;
+  font-size: 1.2rem;
+  color: var(--gold);
+}
+.status-circle.ready {
+  background: var(--green);
+  border-color: var(--green);
+  color: #fff;
+}
+
+/* S09: Waiting / Locked Card */
+.waiting-card {
+  max-width: 480px;
+  margin: auto;
+  text-align: center;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 16px;
+  padding: 40px 28px;
+}
+
+.hourglass-icon {
+  font-size: 3.2rem;
+}
+
+@media (max-width: 720px) {
+  .mode-cards-wrap { grid-template-columns: 1fr; }
+  .selection-layout { grid-template-columns: 1fr; }
+  .question-select-list { max-height: 340px; }
+}
+
+/* S05: Multiplayer Create / Join */
+.mp-container {
+  max-width: 680px;
+  width: 100%;
+  margin: 12px auto;
+}
+
+.mp-create-grid {
+  display: grid;
+  grid-template-columns: 1.3fr 1fr;
+  gap: 20px;
+  align-items: center;
+  margin-top: 10px;
+}
+
+.room-code-card {
+  background: rgba(9, 19, 46, 0.75);
+  border: 1px solid var(--border-gold);
+  border-radius: 14px;
+  padding: 22px 18px;
+  text-align: center;
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+}
+
+.code-display-row {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 12px;
+  background: rgba(255, 255, 255, 0.06);
+  border: 1px dashed var(--gold);
+  border-radius: 12px;
+  padding: 12px 16px;
+}
+
+.room-code-text {
+  font-size: 2rem;
+  font-weight: 800;
+  letter-spacing: 4px;
+  color: #fff;
+  font-family: monospace;
+}
+
+.icon-btn-gold {
+  background: rgba(245, 185, 66, 0.2);
+  border: 1px solid var(--gold);
+  color: var(--gold);
+  border-radius: 8px;
+  padding: 6px 10px;
+  cursor: pointer;
+  font-size: 1.1rem;
+}
+
+.mp-create-actions {
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+  margin-top: 4px;
+}
+
+.qr-card {
+  background: rgba(9, 19, 46, 0.75);
+  border: 1px solid rgba(255, 255, 255, 0.15);
+  border-radius: 14px;
+  padding: 18px;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 10px;
+}
+
+.qr-box {
+  width: 164px;
+  height: 164px;
+  background: #ffffff;
+  border-radius: 12px;
+  padding: 10px;
+  display: grid;
+  place-items: center;
+}
+
+.qr-box img {
+  width: 100%;
+  height: 100%;
+  object-fit: contain;
+}
+
+.qr-caption {
+  font-size: 0.9rem;
+  font-weight: 600;
+  color: var(--text-light);
+}
+
+.join-form {
+  max-width: 380px;
+  margin: 18px auto 8px;
+  text-align: center;
+  display: flex;
+  flex-direction: column;
+  gap: 14px;
+}
+
+.join-label {
+  font-size: 0.95rem;
+  color: var(--text-muted);
+}
+
+.code-input {
+  text-align: center;
+  font-size: 1.8rem;
+  font-weight: 800;
+  letter-spacing: 5px;
+  text-transform: uppercase;
+  padding: 14px;
+  border-radius: 12px;
+  border: 2px solid var(--border-gold);
+  background: rgba(9, 19, 46, 0.9);
+  color: var(--gold);
+  font-family: monospace;
+}
+
+/* S06: Room Lobby */
+.lobby-container {
+  max-width: 680px;
+  width: 100%;
+  margin: 12px auto;
+  text-align: center;
+  display: flex;
+  flex-direction: column;
+  gap: 24px;
+}
+
+.lobby-header {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+  align-items: center;
+}
+
+.lobby-code-bar {
+  display: inline-flex;
+  align-items: center;
+  gap: 10px;
+  background: rgba(9, 19, 46, 0.8);
+  border: 1px solid var(--border-gold);
+  padding: 6px 14px;
+  border-radius: 999px;
+  font-size: 0.92rem;
+}
+
+.btn-tiny-gold {
+  background: var(--gold);
+  color: var(--gold-text);
+  border: none;
+  border-radius: 6px;
+  padding: 3px 9px;
+  font-size: 0.78rem;
+  font-weight: 700;
+  cursor: pointer;
+}
+
+.lobby-slots-grid {
+  display: grid;
+  grid-template-columns: 1fr auto 1fr;
+  align-items: center;
+  gap: 16px;
+}
+
+.player-slot-card {
+  background: rgba(9, 19, 46, 0.75);
+  border: 1px solid rgba(255, 255, 255, 0.16);
+  border-radius: 16px;
+  padding: 24px 16px;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 8px;
+}
+
+.guest-empty-circle {
+  width: 76px;
+  height: 76px;
+  border-radius: 50%;
+  border: 2px dashed rgba(245, 185, 66, 0.5);
+  display: grid;
+  place-items: center;
+  font-size: 2rem;
+  color: var(--gold);
+  margin-bottom: 10px;
+}
+
+.role-tag {
+  font-size: 0.75rem;
+  color: var(--text-muted);
+  text-transform: uppercase;
+  letter-spacing: 1px;
+}
+
+.ready-pill {
+  margin-top: 6px;
+  padding: 5px 14px;
+  border-radius: 999px;
+  font-size: 0.82rem;
+  font-weight: 700;
+}
+
+.ready-pill.ready {
+  background: rgba(34, 197, 94, 0.2);
+  border: 1px solid var(--green);
+  color: #4ade80;
+}
+
+.ready-pill.waiting {
+  background: rgba(255, 255, 255, 0.08);
+  border: 1px solid rgba(255, 255, 255, 0.2);
+  color: var(--text-muted);
+}
+
+.vs-divider {
+  font-family: var(--font-display);
+  font-size: 1.4rem;
+  font-weight: 800;
+  color: var(--gold);
+}
+
+.lobby-actions-bar {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 12px;
+  flex-wrap: wrap;
+}
+
+@media (max-width: 600px) {
+  .mp-create-grid { grid-template-columns: 1fr; }
+  .lobby-slots-grid { grid-template-columns: 1fr; }
+  .lobby-actions-bar { flex-direction: column-reverse; }
+  .lobby-actions-bar .btn { width: 100%; }
+}
+
+/* S10 & S11: Live Quiz Screen */
+.quiz-top-bar {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding: 12px 18px;
+  margin-bottom: 12px;
+  gap: 10px;
+  flex-wrap: wrap;
+}
+
+.timer-pill {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  background: rgba(9, 19, 46, 0.85);
+  border: 1px solid var(--border-gold);
+  padding: 6px 14px;
+  border-radius: 999px;
+  font-size: 1.05rem;
+}
+
+.timer-pill.warning {
+  background: rgba(239, 68, 68, 0.25);
+  border-color: var(--red);
+  color: #fecaca;
+  animation: pulseWarn 1s infinite;
+}
+
+@keyframes pulseWarn {
+  0%, 100% { transform: scale(1); }
+  50% { transform: scale(1.04); }
+}
+
+.timer-sub {
+  font-size: 0.8rem;
+  color: var(--text-muted);
+}
+
+.quiz-counter-tag {
+  font-weight: 700;
+  font-size: 1rem;
+  color: #fff;
+}
+
+.quiz-nav-strip {
+  display: grid;
+  grid-template-columns: repeat(10, 1fr);
+  gap: 6px;
+  margin-bottom: 14px;
+}
+
+.q-nav-pill {
+  border: 1px solid rgba(255, 255, 255, 0.2);
+  background: rgba(17, 34, 77, 0.85);
+  color: var(--text-muted);
+  border-radius: 10px;
+  padding: 7px 4px;
+  font-size: 0.8rem;
+  font-weight: 700;
+  cursor: pointer;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 2px;
+  transition: all 0.15s ease;
+}
+
+.q-nav-pill.current {
+  border: 2px solid var(--gold);
+  color: #fff;
+  transform: translateY(-2px);
+}
+
+.q-nav-pill.answered {
+  background: rgba(34, 197, 94, 0.22);
+  border-color: var(--green);
+  color: #86efac;
+}
+
+.q-nav-pill.review {
+  background: rgba(245, 185, 66, 0.22);
+  border-color: var(--gold);
+  color: #fde68a;
+}
+
+.q-pill-icon {
+  font-size: 0.7rem;
+  line-height: 1;
+}
+
+.quiz-main-card {
+  background: #f8fafc;
+  color: #0f172a;
+  border-radius: 20px;
+  overflow: hidden;
+  box-shadow: 0 16px 40px rgba(0, 0, 0, 0.45);
+  border: 2px solid var(--border-gold);
+  display: flex;
+  flex-direction: column;
+}
+
+.quiz-visual-banner {
+  background: linear-gradient(135deg, #1e3a8a 0%, #0f172a 100%);
+  color: #ffffff;
+  padding: 24px 24px 22px;
+  border-bottom: 2px solid var(--border-gold);
+}
+
+.quiz-meta-row {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 10px;
+  margin-bottom: 12px;
+  flex-wrap: wrap;
+}
+
+.q-badge-cat {
+  background: rgba(59, 130, 246, 0.25);
+  border: 1px solid #60a5fa;
+  color: #bfdbfe;
+  padding: 4px 12px;
+  border-radius: 999px;
+  font-size: 0.78rem;
+  font-weight: 700;
+}
+
+.q-badge-pts {
+  background: rgba(245, 185, 66, 0.2);
+  border: 1px solid var(--gold);
+  color: var(--gold);
+  padding: 4px 12px;
+  border-radius: 999px;
+  font-size: 0.78rem;
+  font-weight: 700;
+}
+
+.quiz-question-heading {
+  font-size: clamp(1.25rem, 2.5vw, 1.65rem);
+  font-weight: 800;
+  line-height: 1.4;
+}
+
+.quiz-interaction-body {
+  padding: 26px 24px 22px;
+  display: flex;
+  flex-direction: column;
+  gap: 20px;
+}
+
+.quiz-mode-panel {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 16px;
+}
+
+.quiz-text-input {
+  width: 100%;
+  max-width: 620px;
+  padding: 15px 18px;
+  font-size: 1.08rem;
+  border-radius: 12px;
+  border: 2px solid #93c5fd;
+  background: #ffffff;
+  color: #0f172a;
+  font-family: inherit;
+  font-weight: 600;
+  box-shadow: inset 0 2px 4px rgba(0, 0, 0, 0.05);
+}
+
+.quiz-text-input:focus {
+  outline: none;
+  border-color: #2563eb;
+  box-shadow: 0 0 0 3px rgba(37, 99, 235, 0.2);
+}
+
+.or-divider {
+  color: #64748b;
+  font-size: 0.82rem;
+  font-weight: 700;
+  letter-spacing: 1px;
+}
+
+.mcq-options-grid {
+  width: 100%;
+  max-width: 640px;
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+}
+
+.mcq-option-btn {
+  width: 100%;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 14px;
+  padding: 14px 18px;
+  border-radius: 12px;
+  border: 2px solid #cbd5e1;
+  background: #ffffff;
+  color: #1e293b;
+  font-size: 1rem;
+  font-weight: 600;
+  font-family: inherit;
+  cursor: pointer;
+  text-align: left;
+  transition: all 0.12s ease;
+}
+
+.mcq-option-btn:hover {
+  border-color: #3b82f6;
+  background: #eff6ff;
+}
+
+.mcq-option-btn.selected {
+  border-color: var(--green);
+  background: #dcfce7;
+  color: #065f46;
+}
+
+.mcq-left {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+}
+
+.mcq-radio-circle {
+  width: 22px;
+  height: 22px;
+  border-radius: 50%;
+  border: 2px solid #64748b;
+  display: grid;
+  place-items: center;
+  flex-shrink: 0;
+}
+
+.mcq-option-btn.selected .mcq-radio-circle {
+  border-color: #16a34a;
+  background: #16a34a;
+  color: #fff;
+}
+
+.mcq-check-badge {
+  font-weight: 800;
+  color: #16a34a;
+  opacity: 0;
+}
+
+.mcq-option-btn.selected .mcq-check-badge {
+  opacity: 1;
+}
+
+.quiz-footer-nav {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+  padding-top: 14px;
+  border-top: 1px solid #e2e8f0;
+  flex-wrap: wrap;
+}
+
+.quiz-footer-right {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  flex-wrap: wrap;
+}
+
+.btn-outline-dark {
+  background: transparent;
+  border: 1px solid #64748b;
+  color: #334155;
+  padding: 10px 14px;
+  font-size: 0.88rem;
+}
+
+.btn-outline-dark.active-review {
+  background: #fef3c7;
+  border-color: #d97706;
+  color: #92400e;
+}
+
+.btn-nav-gray {
+  background: #e2e8f0;
+  color: #334155;
+  padding: 10px 18px;
+  font-size: 0.92rem;
+}
+
+.btn-nav-blue {
+  background: #2563eb;
+  color: #ffffff;
+  padding: 10px 20px;
+  font-size: 0.92rem;
+}
+
+.modal-backdrop {
+  position: fixed;
+  inset: 0;
+  background: rgba(9, 19, 46, 0.82);
+  display: grid;
+  place-items: center;
+  z-index: 900;
+  padding: 16px;
+}
+
+.modal-card {
+  max-width: 440px;
+  width: 100%;
+  text-align: center;
+  display: flex;
+  flex-direction: column;
+  gap: 14px;
+}
+
+.modal-actions {
+  display: flex;
+  justify-content: center;
+  gap: 12px;
+  margin-top: 8px;
+}
+
+.submitted-timer-pill {
+  background: rgba(9, 19, 46, 0.75);
+  border: 1px solid var(--border-gold);
+  padding: 8px 16px;
+  border-radius: 999px;
+  font-size: 0.92rem;
+}
+
+.sr-only {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  padding: 0;
+  margin: -1px;
+  overflow: hidden;
+  clip: rect(0, 0, 0, 0);
+  border: 0;
+}
+
+@media (max-width: 640px) {
+  .quiz-nav-strip { grid-template-columns: repeat(5, 1fr); }
+  .quiz-footer-nav { flex-direction: column; align-items: stretch; }
+  .quiz-footer-right { justify-content: space-between; }
+}
+
+/* S13: Match Results */
+.results-card {
+  max-width: 680px;
+  width: 100%;
+  margin: 12px auto;
+  text-align: center;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 18px;
+  padding: 32px 24px;
+}
+
+.trophy-banner {
+  font-size: 4rem;
+  line-height: 1;
+  filter: drop-shadow(0 0 24px rgba(245, 185, 66, 0.55));
+}
+
+.score-duel-grid {
+  width: 100%;
+  display: grid;
+  grid-template-columns: 1fr auto 1fr;
+  align-items: center;
+  gap: 16px;
+}
+
+.score-player-box {
+  background: rgba(9, 19, 46, 0.8);
+  border: 1px solid var(--border-gold);
+  border-radius: 16px;
+  padding: 20px 14px;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 8px;
+}
+
+.big-score-line {
+  display: flex;
+  align-items: baseline;
+  gap: 4px;
+}
+
+.score-num {
+  font-size: 2.4rem;
+  font-weight: 800;
+}
+
+.score-max {
+  font-size: 1rem;
+  color: var(--text-muted);
+}
+
+.outcome-ribbon {
+  padding: 10px 36px;
+  border-radius: 999px;
+  font-family: var(--font-display);
+  font-size: 1.35rem;
+  font-weight: 800;
+  letter-spacing: 1px;
+}
+
+.outcome-ribbon.win {
+  background: linear-gradient(180deg, #ffd166 0%, var(--gold) 100%);
+  color: var(--gold-text);
+  box-shadow: 0 6px 20px rgba(245, 185, 66, 0.45);
+}
+
+.outcome-ribbon.draw {
+  background: rgba(59, 130, 246, 0.25);
+  border: 2px solid #60a5fa;
+  color: #bfdbfe;
+}
+
+.outcome-ribbon.loss {
+  background: rgba(239, 68, 68, 0.2);
+  border: 1px solid var(--red);
+  color: #fecaca;
+}
+
+.breakdown-grid {
+  width: 100%;
+  display: grid;
+  grid-template-columns: repeat(4, 1fr);
+  gap: 10px;
+}
+
+.breakdown-pill {
+  background: rgba(9, 19, 46, 0.65);
+  border: 1px solid rgba(255, 255, 255, 0.14);
+  border-radius: 12px;
+  padding: 12px 8px;
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+}
+
+.bd-val {
+  font-size: 1.35rem;
+  font-weight: 800;
+}
+
+.bd-lbl {
+  font-size: 0.74rem;
+  color: var(--text-muted);
+}
+
+.results-actions {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
+  gap: 12px;
+  margin-top: 6px;
+}
+
+/* S14: Review Answers */
+.review-layout {
+  display: grid;
+  grid-template-columns: 1.6fr 1fr;
+  gap: 16px;
+  align-items: start;
+}
+
+.review-list-card {
+  padding: 16px;
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+}
+
+.review-table-head {
+  display: grid;
+  grid-template-columns: 1.6fr 1fr 1fr 64px;
+  gap: 10px;
+  padding: 8px 12px;
+  font-size: 0.78rem;
+  font-weight: 700;
+  text-transform: uppercase;
+  color: var(--gold);
+  border-bottom: 1px solid rgba(255, 255, 255, 0.15);
+}
+
+.review-rows-scroll {
+  max-height: 460px;
+  overflow-y: auto;
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+}
+
+.review-row {
+  display: grid;
+  grid-template-columns: 1.6fr 1fr 1fr 64px;
+  gap: 10px;
+  align-items: center;
+  background: #f8fafc;
+  color: #0f172a;
+  padding: 12px;
+  border-radius: 12px;
+  font-size: 0.88rem;
+  border-left: 5px solid #94a3b8;
+}
+
+.review-row.correct { border-left-color: var(--green); }
+.review-row.wrong { border-left-color: var(--red); }
+
+.rev-q-title {
+  font-weight: 700;
+  color: #1e293b;
+}
+
+.rev-mode-tag {
+  display: inline-block;
+  margin-top: 3px;
+  font-size: 0.7rem;
+  font-weight: 700;
+  padding: 2px 7px;
+  border-radius: 999px;
+  background: #e2e8f0;
+  color: #475569;
+}
+
+.rev-user-ans {
+  font-weight: 700;
+}
+.rev-user-ans.ok { color: #15803d; }
+.rev-user-ans.bad { color: #b91c1c; }
+
+.rev-canon-ans {
+  font-weight: 600;
+  color: #1e3a8a;
+}
+
+.rev-pts-badge {
+  text-align: center;
+  font-weight: 800;
+  padding: 4px 8px;
+  border-radius: 8px;
+  background: #e2e8f0;
+  color: #0f172a;
+}
+
+.verse-card {
+  text-align: center;
+  padding: 28px 22px;
+  background: linear-gradient(160deg, rgba(30, 58, 138, 0.95), rgba(15, 23, 42, 0.95));
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 14px;
+}
+
+.verse-heading {
+  font-family: var(--font-display);
+  color: var(--gold);
+  font-size: 1.2rem;
+}
+
+.verse-quote {
+  font-size: 1.08rem;
+  font-style: italic;
+  line-height: 1.6;
+  color: #fef3c7;
+}
+
+.verse-ref {
+  font-weight: 800;
+  color: var(--gold);
+  font-size: 0.92rem;
+}
+
+@media (max-width: 760px) {
+  .score-duel-grid { grid-template-columns: 1fr; }
+  .breakdown-grid { grid-template-columns: repeat(2, 1fr); }
+  .review-layout { grid-template-columns: 1fr; }
+  .review-table-head { display: none; }
+  .review-row { grid-template-columns: 1fr; gap: 6px; }
+}
+  </style>
+</head>
+<body>
+  <div id="app" class="app-shell">
+    <!-- Offline / Connection Banner -->
+    <div id="offline-banner" class="offline-banner hidden" role="alert">
+      <span>Connection lost. Reconnecting to Firebase...</span>
+    </div>
+
+    <!-- Toast Notification Container -->
+    <div id="toast-container" class="toast-container" aria-live="polite"></div>
+
+    <!-- S01: SPLASH / LOADING SCREEN -->
+    <section id="screen-splash" class="screen active" aria-label="Loading Bible Quiz Duel">
+      <div class="splash-card">
+        <div class="emblem-crest" aria-hidden="true">✝</div>
+        <h1 class="brand-title">Bible Quiz Duel</h1>
+        <p class="brand-tagline">Test • Challenge • Grow</p>
+        <div id="splash-loader" class="loader-wrap">
+          <div class="spinner"></div>
+          <p class="muted-text">Connecting to sanctuary...</p>
+        </div>
+        <div id="splash-error" class="error-box hidden">
+          <p id="splash-error-msg">Unable to connect to Firebase.</p>
+          <button id="btn-retry-init" class="btn btn-gold">Retry Connection</button>
+        </div>
+      </div>
+    </section>
+
+    <!-- S02: SIGN IN / REGISTER SCREEN -->
+    <section id="screen-auth" class="screen" aria-label="Sign In or Register">
+      <div class="auth-container card-navy">
+        <div class="auth-header">
+          <div class="emblem-crest small" aria-hidden="true">✝</div>
+          <h2 class="brand-title sm">Bible Quiz Duel</h2>
+          <p class="muted-text">Sign in to challenge friends or test your knowledge against Bible Bots</p>
+        </div>
+
+        <button id="btn-google-signin" class="btn btn-google full-width" type="button">
+          <span class="google-g">G</span> Continue with Google
+        </button>
+
+        <div class="divider"><span>OR WITH EMAIL</span></div>
+
+        <div class="auth-tabs" role="tablist">
+          <button id="tab-login" class="tab-btn active" role="tab" aria-selected="true">Sign In</button>
+          <button id="tab-register" class="tab-btn" role="tab" aria-selected="false">Create Account</button>
+        </div>
+
+        <form id="auth-form" class="auth-form" novalidate>
+          <div id="field-name-wrap" class="form-group hidden">
+            <label for="auth-name">Display Name</label>
+            <input type="text" id="auth-name" placeholder="e.g., Srujan" autocomplete="name" />
+          </div>
+
+          <div class="form-group">
+            <label for="auth-email">Email Address</label>
+            <input type="email" id="auth-email" placeholder="you@example.com" required autocomplete="email" />
+          </div>
+
+          <div class="form-group">
+            <label for="auth-password">Password</label>
+            <div class="password-wrap">
+              <input type="password" id="auth-password" placeholder="Minimum 6 characters" required autocomplete="current-password" />
+              <button type="button" id="btn-toggle-pass" class="icon-btn" aria-label="Toggle password visibility">👁</button>
+            </div>
+          </div>
+
+          <p id="auth-error-text" class="form-error hidden" role="alert"></p>
+
+          <button type="submit" id="btn-auth-submit" class="btn btn-gold full-width">Sign In</button>
+        </form>
+      </div>
+    </section>
+
+    <!-- S03: MAIN DASHBOARD -->
+    <section id="screen-dashboard" class="screen" aria-label="Main Dashboard">
+      <header class="top-bar">
+        <div class="user-pill" id="btn-open-profile" role="button" tabindex="0" title="View Profile & Stats">
+          <img id="dash-avatar" src="" alt="Player Avatar" class="avatar-sm" />
+          <div>
+            <div id="dash-username" class="user-name">Player</div>
+            <div id="dash-subtitle" class="user-sub">Ready for Duel</div>
+          </div>
+        </div>
+        <div class="top-actions">
+          <button id="btn-nav-stats" class="icon-circle-btn" aria-label="My Stats" title="My Stats">📊</button>
+          <button id="btn-nav-settings" class="icon-circle-btn" aria-label="Settings" title="Settings">⚙️</button>
+        </div>
+      </header>
+
+      <main class="dashboard-main">
+        <div class="hero-banner">
+          <div class="emblem-crest small" aria-hidden="true">📖</div>
+          <h1 class="brand-title">Bible Quiz Duel</h1>
+          <p class="brand-tagline">Test • Challenge • Grow</p>
+        </div>
+
+        <div class="mode-grid">
+          <button id="btn-play-pvp" class="action-tile tile-blue">
+            <span class="tile-icon" aria-hidden="true">👥</span>
+            <span class="tile-title">Play vs Player</span>
+            <span class="tile-desc">Create or join a private room with a friend</span>
+          </button>
+
+          <button id="btn-play-bot" class="action-tile tile-purple">
+            <span class="tile-icon" aria-hidden="true">🤖</span>
+            <span class="tile-title">Play vs Bot</span>
+            <span class="tile-desc">Challenge a randomly assigned Bible Bot</span>
+          </button>
+
+          <button id="btn-tile-stats" class="action-tile tile-teal">
+            <span class="tile-icon" aria-hidden="true">🏆</span>
+            <span class="tile-title">My Stats</span>
+            <span class="tile-desc">View match history & win rate</span>
+          </button>
+
+          <button id="btn-tile-settings" class="action-tile tile-amber">
+            <span class="tile-icon" aria-hidden="true">⚙️</span>
+            <span class="tile-title">Settings</span>
+            <span class="tile-desc">Audio, language & account preferences</span>
+          </button>
+        </div>
+      </main>
+    </section>
+
+    <!-- S04: CHOOSE GAME MODE -->
+    <section id="screen-mode" class="screen" aria-label="Choose Game Mode">
+      <header class="sub-header">
+        <button class="btn-back" data-back="screen-dashboard" aria-label="Back to Dashboard">←</button>
+        <h2>Choose Game Mode</h2>
+        <div class="spacer"></div>
+      </header>
+
+      <div class="mode-cards-wrap">
+        <article class="card-navy mode-choice-card">
+          <div class="mode-choice-icon" aria-hidden="true">👥</div>
+          <h3>Play with Another Player</h3>
+          <p class="muted-text">Create a private room code or join a friend's room for a live 1v1 Bible duel.</p>
+          <button id="btn-mode-pvp" class="btn btn-gold full-width">Continue</button>
+        </article>
+
+        <article class="card-navy mode-choice-card">
+          <div class="mode-choice-icon" aria-hidden="true">🤖</div>
+          <h3>Play with Bot</h3>
+          <p class="muted-text">Challenge a randomly assigned Bible Bot with a unique personality and fixed difficulty.</p>
+          <button id="btn-mode-bot" class="btn btn-gold full-width">Continue</button>
+        </article>
+      </div>
+    </section>
+
+    <!-- S05: MULTIPLAYER CREATE / JOIN ROOM -->
+    <section id="screen-multiplayer" class="screen" aria-label="Multiplayer Create or Join Room">
+      <header class="sub-header">
+        <button class="btn-back" data-back="screen-mode" aria-label="Back to Choose Game Mode">←</button>
+        <h2>Multiplayer</h2>
+        <div class="spacer"></div>
+      </header>
+
+      <div class="mp-container card-navy">
+        <div class="auth-tabs" role="tablist">
+          <button id="tab-mp-create" class="tab-btn active" role="tab" aria-selected="true">Create Room</button>
+          <button id="tab-mp-join" class="tab-btn" role="tab" aria-selected="false">Join Room</button>
+        </div>
+
+        <!-- CREATE ROOM PANEL -->
+        <div id="panel-mp-create" class="mp-panel">
+          <div class="mp-create-grid">
+            <div class="room-code-card">
+              <span class="muted-text sm">Your Room Code</span>
+              <div class="code-display-row">
+                <strong id="generated-room-code" class="room-code-text">------</strong>
+                <button id="btn-copy-code" class="icon-btn-gold" type="button" title="Copy Room Code" aria-label="Copy Room Code">📋</button>
+              </div>
+              <p class="muted-text sm">Share this code with your friend to join the room</p>
+              <div class="mp-create-actions">
+                <button id="btn-share-room" class="btn btn-outline-sm full-width" type="button">🔗 Share Invite Link</button>
+                <button id="btn-enter-created-lobby" class="btn btn-gold full-width" type="button" disabled>I'm Ready — Enter Lobby</button>
+              </div>
+            </div>
+
+            <div class="qr-card">
+              <div id="room-qr-wrap" class="qr-box">
+                <span class="muted-text sm">Generating QR...</span>
+              </div>
+              <span class="qr-caption">Scan to join</span>
+            </div>
+          </div>
+        </div>
+
+        <!-- JOIN ROOM PANEL -->
+        <div id="panel-mp-join" class="mp-panel hidden">
+          <form id="form-join-room" class="join-form" novalidate>
+            <label for="input-join-code" class="join-label">Enter 6-Character Room Code</label>
+            <input
+              type="text"
+              id="input-join-code"
+              class="code-input"
+              placeholder="e.g. 7F4K2Q"
+              maxlength="6"
+              autocomplete="off"
+              required
+            />
+            <p id="join-room-error" class="form-error hidden" role="alert"></p>
+            <button type="submit" id="btn-submit-join" class="btn btn-gold full-width">Join Room</button>
+          </form>
+        </div>
+      </div>
+    </section>
+
+    <!-- S06: ROOM LOBBY -->
+    <section id="screen-lobby" class="screen" aria-label="Room Lobby">
+      <header class="sub-header">
+        <button id="btn-leave-lobby-top" class="btn-back" aria-label="Leave Room">←</button>
+        <h2>Room Lobby</h2>
+        <div class="spacer"></div>
+      </header>
+
+      <div class="lobby-container card-navy">
+        <div class="lobby-header">
+          <h3 id="lobby-status-heading">Waiting for opponent...</h3>
+          <div class="lobby-code-bar">
+            <span>Share the room code: <strong id="lobby-room-code" class="text-gold">------</strong></span>
+            <button id="btn-lobby-copy" class="btn-tiny-gold" type="button">Copy</button>
+          </div>
+        </div>
+
+        <div class="lobby-slots-grid">
+          <div class="player-slot-card">
+            <img id="lobby-host-avatar" src="" alt="Host Avatar" class="avatar-lg" />
+            <h4 id="lobby-host-name">Host</h4>
+            <span class="role-tag">Host</span>
+            <div id="lobby-host-ready" class="ready-pill waiting">Waiting...</div>
+          </div>
+
+          <div class="vs-divider" aria-hidden="true">VS</div>
+
+          <div class="player-slot-card">
+            <div id="lobby-guest-empty" class="guest-empty-circle" aria-hidden="true">+</div>
+            <img id="lobby-guest-avatar" src="" alt="Opponent Avatar" class="avatar-lg hidden" />
+            <h4 id="lobby-guest-name">Waiting...</h4>
+            <span class="role-tag">Challenger</span>
+            <div id="lobby-guest-ready" class="ready-pill waiting">Not Joined</div>
+          </div>
+        </div>
+
+        <div class="lobby-actions-bar">
+          <button id="btn-leave-room" class="btn btn-danger" type="button">Leave Room</button>
+          <button id="btn-toggle-ready" class="btn btn-purple" type="button">Mark Ready ✓</button>
+          <button id="btn-host-start-match" class="btn btn-gold hidden" type="button" disabled>Start Duel →</button>
+        </div>
+      </div>
+    </section>
+
+    <!-- S07: BOT INTRODUCTION -->
+    <section id="screen-bot-intro" class="screen" aria-label="Meet Your Bot Opponent">
+      <header class="sub-header">
+        <button class="btn-back" data-back="screen-mode" aria-label="Back to Mode Selection">←</button>
+        <h2>Play vs Bot</h2>
+        <div class="spacer"></div>
+      </header>
+
+      <div class="bot-intro-wrap card-navy">
+        <p class="brand-tagline">Meet Your Opponent!</p>
+        <div class="bot-avatar-ring">
+          <img id="bot-intro-avatar" src="" alt="Bot Avatar" class="avatar-xl" />
+        </div>
+        <div class="bot-title-row">
+          <h3 id="bot-intro-name" class="bot-name">Daniel</h3>
+          <span id="bot-intro-diff" class="diff-badge diff-hard">Hard</span>
+        </div>
+        <p id="bot-intro-desc" class="bot-desc">A sharp mind and a deep faith. Are you ready for the challenge?</p>
+        <button id="btn-start-bot-select" class="btn btn-gold btn-lg">Let's Play!</button>
+      </div>
+    </section>
+
+    <!-- S08: SELECT 10 QUESTIONS FOR YOUR OPPONENT -->
+    <section id="screen-select-questions" class="screen" aria-label="Select 10 Questions for Your Opponent">
+      <header class="sub-header">
+        <button id="btn-leave-selection" class="btn-back" aria-label="Cancel Match">←</button>
+        <h2>Select 10 Questions for Your Opponent</h2>
+        <div class="spacer"></div>
+      </header>
+
+      <div class="selection-toolbar card-navy">
+        <div id="category-chips" class="chips-scroll" role="tablist" aria-label="Question Categories"></div>
+        <div class="search-box">
+          <input type="search" id="question-search-input" placeholder="Search questions or keywords (e.g. Noah, Moses, miracles)..." aria-label="Search questions" />
+        </div>
+      </div>
+
+      <div class="selection-layout">
+        <div class="question-list-panel card-navy">
+          <div id="question-select-list" class="question-select-list" role="listbox" aria-multiselectable="true"></div>
+          <div class="selection-footer-Left">
+            <button id="btn-auto-select" class="btn btn-purple" type="button">✨ Auto Select Remaining</button>
+            <button id="btn-clear-select" class="btn btn-outline-sm" type="button">Clear All</button>
+          </div>
+        </div>
+
+        <aside class="selection-summary-panel card-navy">
+          <div class="counter-box">
+            <span class="counter-label">Selected</span>
+            <strong id="selected-counter-text" class="counter-value">0/10</strong>
+            <div id="selected-status-icon" class="status-circle" aria-hidden="true">0</div>
+          </div>
+          <p id="selection-helper-msg" class="muted-text sm">Pick 10 challenging questions for <strong id="select-opp-name">your opponent</strong>.</p>
+          <button id="btn-confirm-selection" class="btn btn-gold full-width" disabled>Confirm 10 Questions</button>
+        </aside>
+      </div>
+    </section>
+
+    <!-- S09: SELECTION WAITING / LOCKED -->
+    <section id="screen-selection-locked" class="screen" aria-label="Selection Locked">
+      <div class="waiting-card card-navy">
+        <div class="hourglass-icon" aria-hidden="true">⏳</div>
+        <h2>Your 10 Questions Are Locked!</h2>
+        <p id="selection-waiting-msg" class="muted-text">Waiting for your opponent to finish selecting their 10 questions...</p>
+        <div class="spinner"></div>
+      </div>
+    </section>
+
+    <!-- S10 & S11: LIVE 7-MINUTE QUIZ SCREEN (TYPED & MCQ MODES) -->
+    <section id="screen-quiz" class="screen" aria-label="Live Bible Quiz Duel">
+      <header class="quiz-top-bar card-navy">
+        <div id="quiz-timer-pill" class="timer-pill" role="timer" aria-live="off">
+          <span aria-hidden="true">⏱</span>
+          <strong id="quiz-timer-text">07:00</strong>
+          <span class="timer-sub">left</span>
+        </div>
+
+        <div class="quiz-opponent-tag">
+          <span>Duel vs <strong id="quiz-opp-name" class="text-gold">Opponent</strong></span>
+        </div>
+
+        <div class="quiz-counter-tag">
+          Question <strong id="quiz-q-index">1</strong> / 10
+        </div>
+      </header>
+
+      <nav id="quiz-nav-strip" class="quiz-nav-strip" aria-label="Question Navigation"></nav>
+
+      <div class="quiz-main-card">
+        <div class="quiz-visual-banner">
+          <div class="quiz-meta-row">
+            <span id="quiz-q-category" class="q-badge-cat">Genesis & Patriarchs</span>
+            <span id="quiz-q-points-badge" class="q-badge-pts">Typed Mode • Max 10 pts</span>
+          </div>
+          <h2 id="quiz-q-text" class="quiz-question-heading">Who built the ark?</h2>
+        </div>
+
+        <div class="quiz-interaction-body">
+          <!-- S10: TYPED ANSWER PANEL -->
+          <div id="quiz-typed-panel" class="quiz-mode-panel">
+            <label for="quiz-typed-input" class="sr-only">Type your answer (English or Telugu)</label>
+            <input
+              type="text"
+              id="quiz-typed-input"
+              class="quiz-text-input"
+              placeholder="Type your answer in English or తెలుగు..."
+              autocomplete="off"
+            />
+
+            <div class="or-divider"><span>— OR —</span></div>
+
+            <button id="btn-show-mcq" class="btn btn-purple" type="button">
+              ☰ Show MCQ Options (Max 6 pts)
+            </button>
+          </div>
+
+          <!-- S11: 4-OPTION MCQ PANEL -->
+          <div id="quiz-mcq-panel" class="quiz-mode-panel hidden">
+            <div id="quiz-mcq-list" class="mcq-options-grid" role="radiogroup" aria-label="Multiple Choice Options"></div>
+          </div>
+
+          <div class="quiz-footer-nav">
+            <div class="quiz-footer-left">
+              <button id="btn-mark-review" class="btn btn-outline-dark" type="button">⚑ Mark for Review</button>
+            </div>
+            <div class="quiz-footer-right">
+              <button id="btn-quiz-prev" class="btn btn-nav-gray" type="button">← Previous</button>
+              <button id="btn-quiz-next" class="btn btn-nav-blue" type="button">Next →</button>
+              <button id="btn-quiz-submit-open" class="btn btn-gold" type="button">Submit Quiz ✓</button>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <!-- Early Submit Confirmation Modal -->
+      <div id="quiz-submit-modal" class="modal-backdrop hidden" role="dialog" aria-modal="true" aria-labelledby="submit-modal-title">
+        <div class="modal-card card-navy">
+          <h3 id="submit-modal-title">Submit Your Quiz?</h3>
+          <p id="submit-modal-summary" class="muted-text">You have answered 10 of 10 questions.</p>
+          <p class="muted-text sm">Once submitted, your answers are locked and cannot be edited.</p>
+          <div class="modal-actions">
+            <button id="btn-cancel-submit" class="btn btn-outline-sm" type="button">Return to Quiz</button>
+            <button id="btn-confirm-final-submit" class="btn btn-gold" type="button">Confirm & Lock Answers</button>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- S12: SUBMITTED / WAITING FOR OPPONENT -->
+    <section id="screen-submitted" class="screen" aria-label="Quiz Submitted">
+      <div class="waiting-card card-navy">
+        <div class="hourglass-icon" aria-hidden="true">⌛</div>
+        <h2 class="text-gold">Your quiz is submitted!</h2>
+        <p id="submitted-waiting-text" class="muted-text">Waiting for your opponent to finish...</p>
+        <div id="submitted-timer-wrap" class="submitted-timer-pill">
+          <span>Match deadline remaining: </span>
+          <strong id="submitted-timer-text" class="text-gold">--:--</strong>
+        </div>
+        <div class="spinner"></div>
+      </div>
+    </section>
+
+    <!-- S13: MATCH RESULTS -->
+    <section id="screen-results" class="screen" aria-label="Match Results">
+      <div class="results-card card-navy">
+        <p class="brand-tagline">Duel Complete</p>
+        <h2 class="brand-title">Match Results</h2>
+
+        <div class="trophy-banner" aria-hidden="true" id="results-trophy-icon">🏆</div>
+
+        <div class="score-duel-grid">
+          <div class="score-player-box">
+            <img id="res-my-avatar" src="" alt="Your Avatar" class="avatar-lg" />
+            <h3 id="res-my-name">You</h3>
+            <div class="big-score-line">
+              <strong id="res-my-score" class="score-num text-gold">0</strong>
+              <span class="score-max">/ 100</span>
+            </div>
+          </div>
+
+          <div class="vs-divider" aria-hidden="true">VS</div>
+
+          <div class="score-player-box">
+            <img id="res-opp-avatar" src="" alt="Opponent Avatar" class="avatar-lg" />
+            <h3 id="res-opp-name">Opponent</h3>
+            <div class="big-score-line">
+              <strong id="res-opp-score" class="score-num">0</strong>
+              <span class="score-max">/ 100</span>
+            </div>
+          </div>
+        </div>
+
+        <div id="res-outcome-ribbon" class="outcome-ribbon win">You Win!</div>
+
+        <div class="breakdown-grid">
+          <div class="breakdown-pill">
+            <span class="bd-val text-green" id="bd-typed-correct">0</span>
+            <span class="bd-lbl">Typed Correct (+10)</span>
+          </div>
+          <div class="breakdown-pill">
+            <span class="bd-val text-gold" id="bd-mcq-correct">0</span>
+            <span class="bd-lbl">MCQ Correct (+6)</span>
+          </div>
+          <div class="breakdown-pill">
+            <span class="bd-val text-red" id="bd-incorrect">0</span>
+            <span class="bd-lbl">Incorrect (0)</span>
+          </div>
+          <div class="breakdown-pill">
+            <span class="bd-val muted-text" id="bd-unanswered">0</span>
+            <span class="bd-lbl">Unanswered (0)</span>
+          </div>
+        </div>
+
+        <div class="results-actions">
+          <button id="btn-view-review" class="btn btn-nav-blue" type="button">📋 View Details / Review Answers</button>
+          <button id="btn-play-again" class="btn btn-gold" type="button">⚔️ Play Again</button>
+          <button id="btn-results-home" class="btn btn-outline-sm" type="button">🏠 Dashboard</button>
+        </div>
+      </div>
+    </section>
+
+    <!-- S14: REVIEW ANSWERS -->
+    <section id="screen-review" class="screen" aria-label="Review Answers">
+      <header class="sub-header">
+        <button id="btn-back-to-results" class="btn-back" aria-label="Back to Match Results">←</button>
+        <h2>Review Answers</h2>
+        <div class="spacer"></div>
+      </header>
+
+      <div class="review-layout">
+        <div class="review-list-card card-navy">
+          <div class="review-table-head">
+            <span># & Question</span>
+            <span>Your Answer</span>
+            <span>Correct Answer</span>
+            <span>Pts</span>
+          </div>
+          <div id="review-answers-list" class="review-rows-scroll"></div>
+        </div>
+
+        <aside class="verse-card card-navy">
+          <div class="emblem-crest small" aria-hidden="true">📖</div>
+          <h3 class="verse-heading">Bible Verse for Today</h3>
+          <blockquote id="daily-verse-text" class="verse-quote">
+            “I can do all things through Christ who strengthens me.”
+          </blockquote>
+          <p id="daily-verse-ref" class="verse-ref">Philippians 4:13</p>
+        </aside>
+      </div>
+    </section>
+
+    <!-- S15: MY PROFILE / STATS -->
+    <section id="screen-stats" class="screen" aria-label="My Profile and Statistics">
+      <header class="sub-header">
+        <button class="btn-back" data-back="screen-dashboard" aria-label="Back to Dashboard">←</button>
+        <h2>My Profile & Stats</h2>
+        <div class="spacer"></div>
+      </header>
+
+      <div class="content-wrap">
+        <div class="card-navy profile-hero">
+          <img id="stats-avatar" src="" alt="Avatar" class="avatar-lg" />
+          <h3 id="stats-username">Player</h3>
+          <p id="stats-email" class="muted-text"></p>
+        </div>
+
+        <div class="stats-grid">
+          <div class="stat-box">
+            <span class="stat-val" id="stat-total">0</span>
+            <span class="stat-lbl">Total Matches</span>
+          </div>
+          <div class="stat-box">
+            <span class="stat-val text-green" id="stat-wins">0</span>
+            <span class="stat-lbl">Wins</span>
+          </div>
+          <div class="stat-box">
+            <span class="stat-val text-gold" id="stat-winrate">0%</span>
+            <span class="stat-lbl">Win Rate</span>
+          </div>
+          <div class="stat-box">
+            <span class="stat-val" id="stat-avg">0</span>
+            <span class="stat-lbl">Avg Score</span>
+          </div>
+        </div>
+
+        <div class="card-navy">
+          <h3 class="section-heading">Recent Match History</h3>
+          <div id="match-history-list" class="history-list">
+            <p class="empty-state">No completed matches yet. Start a duel to record your first victory!</p>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- S16: SETTINGS -->
+    <section id="screen-settings" class="screen" aria-label="Settings">
+      <header class="sub-header">
+        <button class="btn-back" data-back="screen-dashboard" aria-label="Back to Dashboard">←</button>
+        <h2>Settings</h2>
+        <div class="spacer"></div>
+      </header>
+
+      <div class="content-wrap">
+        <div class="card-navy settings-list">
+          <div class="setting-row">
+            <div>
+              <strong>Sound Effects</strong>
+              <p class="muted-text sm">Subtle audio cues on selection & timer warnings</p>
+            </div>
+            <label class="switch">
+              <input type="checkbox" id="set-sfx" checked />
+              <span class="slider"></span>
+            </label>
+          </div>
+
+          <div class="setting-row">
+            <div>
+              <strong>Background Music</strong>
+              <p class="muted-text sm">Soft ambient accompaniment</p>
+            </div>
+            <label class="switch">
+              <input type="checkbox" id="set-bgm" />
+              <span class="slider"></span>
+            </label>
+          </div>
+
+          <div class="setting-row">
+            <div>
+              <strong>Preferred Question Display</strong>
+              <p class="muted-text sm">Answers always accept English & Telugu</p>
+            </div>
+            <select id="set-lang" class="select-input">
+              <option value="bilingual">English + Telugu</option>
+              <option value="en">English Focus</option>
+              <option value="te">తెలుగు (Telugu Focus)</option>
+            </select>
+          </div>
+        </div>
+
+        <div class="card-navy about-card">
+          <h3>About Bible Quiz Duel</h3>
+          <p class="muted-text sm">Version 1.0 • 100% Free Edition powered by GitHub Pages & Firebase Realtime Database. Each player picks 10 questions for their opponent in a 7-minute duel.</p>
+        </div>
+
+        <button id="btn-logout" class="btn btn-danger full-width">Logout</button>
+      </div>
+    </section>
+  </div>
+
+  <script type="module">
+    // =========================================================================
+    // 1. FIREBASE CONFIG & IMPORTS
+    // =========================================================================
+    import { initializeApp } from "https://www.gstatic.com/firebasejs/10.14.1/firebase-app.js";
+    import {
+      getAuth,
+      GoogleAuthProvider,
+      signInWithPopup,
+      signInWithEmailAndPassword,
+      createUserWithEmailAndPassword,
+      updateProfile,
+      onAuthStateChanged,
+      signOut
+    } from "https://www.gstatic.com/firebasejs/10.14.1/firebase-auth.js";
+    import {
+      getDatabase,
+      ref,
+      set,
+      get,
+      update,
+      push,
+      onValue,
+      off,
+      serverTimestamp,
+      onDisconnect
+    } from "https://www.gstatic.com/firebasejs/10.14.1/firebase-database.js";
+    import {
+      getBuiltInQuestionBank,
+      validateQuestionBank,
+      evaluateTypedAnswer
+    } from "./question-bank.js";
+
+    const firebaseConfig = {
+      apiKey: "AIzaSyCG_JThU0tEgfiZNm23dFOAKlZuaX9QfHc",
+      authDomain: "quiz-94ebe.firebaseapp.com",
+      databaseURL: "https://quiz-94ebe-default-rtdb.firebaseio.com",
+      projectId: "quiz-94ebe",
+      storageBucket: "quiz-94ebe.firebasestorage.app",
+      messagingSenderId: "41248985742",
+      appId: "1:41248985742:web:3a1e3fbaec6cb42dd06fdf"
+    };
+
+    const app = initializeApp(firebaseConfig);
+    const auth = getAuth(app);
+    const db = getDatabase(app);
+    const googleProvider = new GoogleAuthProvider();
+
+    // =========================================================================
+    // 2. QUESTION BANK SEEDING HELPER (WITH LOCAL FALLBACK)
+    // =========================================================================
+    async function ensureQuestionBankSeeded(forceReseed = false) {
+      try {
+        const pubSnap = await get(ref(db, "questionsPublic"));
+        if (pubSnap.exists() && !forceReseed) {
+          return Object.values(pubSnap.val());
+        }
+      } catch (err) {
+        console.warn("Could not read /questionsPublic, using local question bank:", err);
+      }
+
+      const questions = getBuiltInQuestionBank();
+      const validation = validateQuestionBank(questions);
+      if (!validation.valid) {
+        throw new Error(`Question bank validation failed: ${validation.errors.join("; ")}`);
+      }
+
+      const updates = {};
+      const publicList = [];
+
+      for (const q of questions) {
+        const publicRecord = {
+          questionId: q.questionId,
+          numericId: q.numericId,
+          testament: q.testament,
+          categoryId: q.categoryId,
+          keywords: q.keywords,
+          difficulty: q.difficulty,
+          questionText: q.questionText,
+          mcqOptions: q.mcqOptions,
+          language: q.language,
+          active: q.active,
+          updatedAt: serverTimestamp()
+        };
+
+        const keyRecord = {
+          questionId: q.questionId,
+          correctOptionIndex: q.correctOptionIndex,
+          correctAnswer: q.correctAnswer,
+          acceptedAnswers: q.acceptedAnswers,
+          updatedAt: serverTimestamp()
+        };
+
+        updates[`questionsPublic/${q.questionId}`] = publicRecord;
+        updates[`questionKeys/${q.questionId}`] = keyRecord;
+        publicList.push(publicRecord);
+      }
+
+      try {
+        await update(ref(db), updates);
+      } catch (err) {
+        console.warn("Could not seed question bank to RTDB (using local copy):", err);
+      }
+
+      return publicList;
+    }
+
+    // =========================================================================
+    // 3. AUTHENTICATION & USER PROFILE
+    // =========================================================================
+    function getDefaultAvatar(name) {
+      const initial = encodeURIComponent((name || "P").charAt(0).toUpperCase());
+      return `https://ui-avatars.com/api/?name=${initial}&background=f5b942&color=1b1302&bold=true`;
+    }
+
+    async function ensureUserProfile(user, customDisplayName = null) {
+      const userRef = ref(db, `users/${user.uid}`);
+      const snap = await get(userRef);
+      const displayName = customDisplayName || user.displayName || user.email?.split("@")[0] || "Player";
+      const photoURL = user.photoURL || getDefaultAvatar(displayName);
+
+      if (!snap.exists()) {
+        const newProfile = {
+          uid: user.uid,
+          displayName,
+          email: user.email || "",
+          photoURL,
+          createdAt: serverTimestamp(),
+          updatedAt: serverTimestamp(),
+          settings: {
+            sfx: true,
+            bgm: false,
+            language: "bilingual"
+          },
+          stats: {
+            totalMatches: 0,
+            wins: 0,
+            losses: 0,
+            draws: 0,
+            totalPoints: 0
+          }
+        };
+        await set(userRef, newProfile);
+        return newProfile;
+      } else {
+        await update(userRef, {
+          displayName,
+          photoURL,
+          updatedAt: serverTimestamp()
+        });
+        return { ...snap.val(), displayName, photoURL };
+      }
+    }
+
+    async function loginWithGoogle() {
+      const result = await signInWithPopup(auth, googleProvider);
+      return ensureUserProfile(result.user);
+    }
+
+    async function loginWithEmail(email, password) {
+      const result = await signInWithEmailAndPassword(auth, email, password);
+      return ensureUserProfile(result.user);
+    }
+
+    async function registerWithEmail(displayName, email, password) {
+      const result = await createUserWithEmailAndPassword(auth, email, password);
+      await updateProfile(result.user, { displayName });
+      return ensureUserProfile(result.user, displayName);
+    }
+
+    async function logoutUser() {
+      await signOut(auth);
+    }
+
+    function formatAuthError(err) {
+      const code = err?.code || "";
+      if (code.includes("invalid-credential") || code.includes("wrong-password") || code.includes("user-not-found")) {
+        return "Invalid email or password. Please try again.";
+      }
+      if (code.includes("email-already-in-use")) {
+        return "An account with this email already exists. Try signing in instead.";
+      }
+      if (code.includes("weak-password")) {
+        return "Password must be at least 6 characters long.";
+      }
+      if (code.includes("invalid-email")) {
+        return "Please enter a valid email address.";
+      }
+      if (code.includes("popup-closed-by-user")) {
+        return "Google sign-in popup was closed before completing.";
+      }
+      return err?.message || "Authentication failed. Please check your connection and try again.";
+    }
+
+    // =========================================================================
+    // 4. PROFILE, STATS & SETTINGS
+    // =========================================================================
+    function renderStatsScreen(userProfile) {
+      const stats = userProfile.stats || { totalMatches: 0, wins: 0, losses: 0, draws: 0, totalPoints: 0 };
+      const total = stats.totalMatches || 0;
+      const wins = stats.wins || 0;
+      const winRate = total > 0 ? Math.round((wins / total) * 100) : 0;
+      const avgScore = total > 0 ? Math.round((stats.totalPoints || 0) / total) : 0;
+
+      document.getElementById("stats-avatar").src = userProfile.photoURL;
+      document.getElementById("stats-username").textContent = userProfile.displayName;
+      document.getElementById("stats-email").textContent = userProfile.email || "";
+
+      document.getElementById("stat-total").textContent = total;
+      document.getElementById("stat-wins").textContent = wins;
+      document.getElementById("stat-winrate").textContent = `${winRate}%`;
+      document.getElementById("stat-avg").textContent = avgScore;
+    }
+
+    async function loadMatchHistory(uid) {
+      const listEl = document.getElementById("match-history-list");
+      try {
+        const snap = await get(ref(db, `userMatches/${uid}`));
+        if (!snap.exists()) {
+          listEl.innerHTML = `<p class="empty-state">No completed matches yet. Start a duel to record your first victory!</p>`;
+          return;
+        }
+        const items = Object.values(snap.val()).sort((a, b) => (b.completedAt || 0) - (a.completedAt || 0));
+        listEl.innerHTML = items.slice(0, 15).map(m => `
+          <div class="setting-row">
+            <div>
+              <strong>vs ${escapeHtml(m.opponentName || "Opponent")}</strong>
+              <p class="muted-text sm">${m.mode === "bot" ? "Bot Match" : "Multiplayer"} • Score: ${m.myScore}/100 vs ${m.oppScore}/100</p>
+            </div>
+            <span class="${m.outcome === "WIN" ? "text-green" : m.outcome === "DRAW" ? "text-gold" : "muted-text"}">
+              <strong>${escapeHtml(m.outcome)}</strong>
+            </span>
+          </div>
+        `).join("");
+      } catch {
+        listEl.innerHTML = `<p class="empty-state">Unable to load match history right now.</p>`;
+      }
+    }
+
+    function bindSettingsControls(getState, showToastFn) {
+      const sfxEl = document.getElementById("set-sfx");
+      const bgmEl = document.getElementById("set-bgm");
+      const langEl = document.getElementById("set-lang");
+
+      async function saveSettings() {
+        const { currentUser, userProfile } = getState();
+        if (!currentUser) return;
+        const settings = {
+          sfx: sfxEl.checked,
+          bgm: bgmEl.checked,
+          language: langEl.value
+        };
+        userProfile.settings = settings;
+        try {
+          await update(ref(db, `users/${currentUser.uid}/settings`), settings);
+          showToastFn("Settings saved");
+        } catch {
+          showToastFn("Saved locally");
+        }
+      }
+
+      sfxEl.addEventListener("change", saveSettings);
+      bgmEl.addEventListener("change", saveSettings);
+      langEl.addEventListener("change", saveSettings);
+    }
+
+    // =========================================================================
+    // 5. BOT ENGINE
+    // =========================================================================
+    const DEFAULT_BOT_ROSTER = [
+      {
+        botId: "bot_noah",
+        displayName: "Noah",
+        fixedDifficulty: "Easy",
+        personality: "Patient, calm, and steady through every storm. Great for a relaxed warmup duel!",
+        avatar: "https://api.dicebear.com/9.x/bottts-neutral/svg?seed=Noah&backgroundColor=22c55e",
+        accuracyRate: 0.50,
+        mcqUsageRate: 0.55,
+        responseDelayRangeSec: [12, 26],
+        active: true
+      },
+      {
+        botId: "bot_peter",
+        displayName: "Peter",
+        fixedDifficulty: "Easy",
+        personality: "Bold and enthusiastic, though sometimes answers a little too quickly!",
+        avatar: "https://api.dicebear.com/9.x/bottts-neutral/svg?seed=Peter&backgroundColor=16a34a",
+        accuracyRate: 0.58,
+        mcqUsageRate: 0.45,
+        responseDelayRangeSec: [8, 20],
+        active: true
+      },
+      {
+        botId: "bot_thomas",
+        displayName: "Thomas",
+        fixedDifficulty: "Medium",
+        personality: "Cautious and observant. Double-checks every verse before locking his answer.",
+        avatar: "https://api.dicebear.com/9.x/bottts-neutral/svg?seed=Thomas&backgroundColor=f59e0b",
+        accuracyRate: 0.70,
+        mcqUsageRate: 0.35,
+        responseDelayRangeSec: [15, 32],
+        active: true
+      },
+      {
+        botId: "bot_david",
+        displayName: "David",
+        fixedDifficulty: "Medium",
+        personality: "Confident and poetic challenger who never backs down from a giant test.",
+        avatar: "https://api.dicebear.com/9.x/bottts-neutral/svg?seed=David&backgroundColor=d97706",
+        accuracyRate: 0.78,
+        mcqUsageRate: 0.25,
+        responseDelayRangeSec: [12, 28],
+        active: true
+      },
+      {
+        botId: "bot_daniel",
+        displayName: "Daniel",
+        fixedDifficulty: "Hard",
+        personality: "A sharp mind and a deep faith. Are you ready for the challenge?",
+        avatar: "https://api.dicebear.com/9.x/bottts-neutral/svg?seed=Daniel&backgroundColor=ef4444",
+        accuracyRate: 0.88,
+        mcqUsageRate: 0.15,
+        responseDelayRangeSec: [10, 24],
+        active: true
+      },
+      {
+        botId: "bot_paul",
+        displayName: "Paul",
+        fixedDifficulty: "Hard",
+        personality: "Relentless scholar of the Law, Prophets, and Epistles with near-flawless recall.",
+        avatar: "https://api.dicebear.com/9.x/bottts-neutral/svg?seed=Paul&backgroundColor=dc2626",
+        accuracyRate: 0.92,
+        mcqUsageRate: 0.10,
+        responseDelayRangeSec: [9, 22],
+        active: true
+      }
+    ];
+
+    async function ensureBotsSeeded() {
+      try {
+        const snap = await get(ref(db, "bots"));
+        if (snap.exists()) {
+          return Object.values(snap.val()).filter(b => b.active);
+        }
+        const botMap = {};
+        DEFAULT_BOT_ROSTER.forEach(b => { botMap[b.botId] = b; });
+        await set(ref(db, "bots"), botMap);
+      } catch (err) {
+        console.warn("Using built-in bot roster:", err);
+      }
+      return DEFAULT_BOT_ROSTER;
+    }
+
+    function selectRandomBot(activeBots, lastBotId = null) {
+      if (!activeBots || activeBots.length === 0) {
+        throw new Error("No active bots configured in roster.");
+      }
+      const pool = activeBots.length > 1 && lastBotId
+        ? activeBots.filter(b => b.botId !== lastBotId)
+        : activeBots;
+      const randomIndex = Math.floor(Math.random() * pool.length);
+      return pool[randomIndex];
+    }
+
+    function selectBotQuestionsForHuman(questionBank, count = 10) {
+      const eligible = questionBank.filter(q => q.active !== false);
+      const shuffled = [...eligible].sort(() => Math.random() - 0.5);
+      return shuffled.slice(0, count).map(q => q.questionId);
+    }
+
+    function generateBotQuizResponses(questionIdsForBot, publicQuestionsMap, answerKeysMap, botProfile) {
+      const responses = {};
+      let totalSimulatedSeconds = 0;
+      const [minDelay, maxDelay] = botProfile.responseDelayRangeSec || [10, 25];
+
+      for (const qId of questionIdsForBot) {
+        const pubQ = publicQuestionsMap[qId];
+        const keyQ = answerKeysMap[qId];
+        if (!pubQ || !keyQ) continue;
+
+        const qDelay = Math.floor(minDelay + Math.random() * (maxDelay - minDelay + 1));
+        totalSimulatedSeconds = Math.min(410, totalSimulatedSeconds + qDelay);
+
+        const useMcq = Math.random() < (botProfile.mcqUsageRate ?? 0.3);
+        const isCorrect = Math.random() < (botProfile.accuracyRate ?? 0.7);
+        const mode = useMcq ? "mcq" : "typed";
+
+        if (isCorrect) {
+          if (mode === "mcq") {
+            responses[qId] = {
+              questionId: qId,
+              mode: "mcq",
+              selectedOptionIndex: keyQ.correctOptionIndex,
+              typedText: "",
+              answeredAtOffsetSec: totalSimulatedSeconds
+            };
+          } else {
+            responses[qId] = {
+              questionId: qId,
+              mode: "typed",
+              selectedOptionIndex: null,
+              typedText: keyQ.correctAnswer,
+              answeredAtOffsetSec: totalSimulatedSeconds
+            };
+          }
+        } else {
+          if (mode === "mcq") {
+            const wrongIndices = [0, 1, 2, 3].filter(idx => idx !== keyQ.correctOptionIndex);
+            const pickedWrong = wrongIndices[Math.floor(Math.random() * wrongIndices.length)];
+            responses[qId] = {
+              questionId: qId,
+              mode: "mcq",
+              selectedOptionIndex: pickedWrong,
+              typedText: "",
+              answeredAtOffsetSec: totalSimulatedSeconds
+            };
+          } else {
+            const wrongIndices = [0, 1, 2, 3].filter(idx => idx !== keyQ.correctOptionIndex);
+            const wrongText = pubQ.mcqOptions?.[wrongIndices[0]] || "Not sure";
+            responses[qId] = {
+              questionId: qId,
+              mode: "typed",
+              selectedOptionIndex: null,
+              typedText: botProfile.fixedDifficulty === "Easy" && Math.random() < 0.3 ? "" : wrongText,
+              answeredAtOffsetSec: totalSimulatedSeconds
+            };
+          }
+        }
+      }
+
+      return {
+        responses,
+        totalDurationSec: Math.min(415, totalSimulatedSeconds)
+      };
+    }
+
+    // =========================================================================
+    // 6. MULTIPLAYER ROOMS & MATCH SYNC
+    // =========================================================================
+    const ROOM_EXPIRY_MS = 30 * 60 * 1000;
+    const QUIZ_DURATION_MS = 7 * 60 * 1000;
+    const CODE_CHARS = "23456789ABCDEFGHJKLMNPQRSTUVWXYZ";
+
+    function randomCode(len = 6) {
+      let out = "";
+      for (let i = 0; i < len; i++) {
+        out += CODE_CHARS.charAt(Math.floor(Math.random() * CODE_CHARS.length));
+      }
+      return out;
+    }
+
+    async function createPrivateRoom(hostProfile) {
+      let code = "";
+      for (let attempt = 0; attempt < 5; attempt++) {
+        const candidate = randomCode(6);
+        const snap = await get(ref(db, `rooms/${candidate}`));
+        if (!snap.exists()) {
+          code = candidate;
+          break;
+        }
+      }
+      if (!code) throw new Error("Could not generate a unique room code. Please try again.");
+
+      const now = Date.now();
+      const roomData = {
+        roomCode: code,
+        hostUid: hostProfile.uid,
+        guestUid: null,
+        status: "WAITING_FOR_PLAYERS",
+        createdAt: now,
+        expiresAt: now + ROOM_EXPIRY_MS,
+        matchId: null,
+        host: {
+          uid: hostProfile.uid,
+          displayName: hostProfile.displayName,
+          photoURL: hostProfile.photoURL,
+          ready: true,
+          connected: true,
+          lastSeen: serverTimestamp()
+        },
+        guest: null
+      };
+
+      const roomRef = ref(db, `rooms/${code}`);
+      await set(roomRef, roomData);
+
+      const hostConnRef = ref(db, `rooms/${code}/host/connected`);
+      onDisconnect(hostConnRef).set(false);
+
+      return roomData;
+    }
+
+    async function joinPrivateRoom(rawCode, userProfile) {
+      const code = (rawCode || "").trim().toUpperCase();
+      if (code.length !== 6) {
+        throw new Error("Please enter a valid 6-character room code.");
+      }
+
+      const roomRef = ref(db, `rooms/${code}`);
+      const snap = await get(roomRef);
+
+      if (!snap.exists()) {
+        throw new Error("Room not found. Please check the code and try again.");
+      }
+
+      const room = snap.val();
+      const now = Date.now();
+
+      if (room.status === "CANCELLED") {
+        throw new Error("This room was closed by the host.");
+      }
+
+      if (room.expiresAt && now > room.expiresAt && room.status === "WAITING_FOR_PLAYERS") {
+        throw new Error("This room code has expired. Ask the host to create a new room.");
+      }
+
+      if (room.hostUid === userProfile.uid) {
+        await update(ref(db, `rooms/${code}/host`), {
+          connected: true,
+          lastSeen: serverTimestamp()
+        });
+        onDisconnect(ref(db, `rooms/${code}/host/connected`)).set(false);
+        return { roomCode: code, role: "host", room };
+      }
+
+      if (room.guestUid === userProfile.uid) {
+        await update(ref(db, `rooms/${code}/guest`), {
+          connected: true,
+          lastSeen: serverTimestamp()
+        });
+        onDisconnect(ref(db, `rooms/${code}/guest/connected`)).set(false);
+        return { roomCode: code, role: "guest", room };
+      }
+
+      if (room.guestUid && room.guestUid !== userProfile.uid) {
+        throw new Error("Room is full! Both player slots are already occupied.");
+      }
+
+      if (room.status !== "WAITING_FOR_PLAYERS" && room.status !== "LOBBY_READY") {
+        throw new Error("This match has already started.");
+      }
+
+      const guestData = {
+        uid: userProfile.uid,
+        displayName: userProfile.displayName,
+        photoURL: userProfile.photoURL,
+        ready: false,
+        connected: true,
+        lastSeen: serverTimestamp()
+      };
+
+      await update(roomRef, {
+        guestUid: userProfile.uid,
+        guest: guestData,
+        status: "LOBBY_READY"
+      });
+
+      onDisconnect(ref(db, `rooms/${code}/guest/connected`)).set(false);
+
+      return {
+        roomCode: code,
+        role: "guest",
+        room: { ...room, guestUid: userProfile.uid, guest: guestData, status: "LOBBY_READY" }
+      };
+    }
+
+    async function toggleLobbyReady(roomCode, role, currentReadyState) {
+      const targetPath = role === "host" ? `rooms/${roomCode}/host/ready` : `rooms/${roomCode}/guest/ready`;
+      await set(ref(db, targetPath), !currentReadyState);
+    }
+
+    async function leaveRoomLobby(roomCode, role) {
+      if (!roomCode) return;
+      const roomRef = ref(db, `rooms/${roomCode}`);
+      const snap = await get(roomRef);
+      if (!snap.exists()) return;
+
+      if (role === "host") {
+        await update(roomRef, {
+          status: "CANCELLED",
+          cancelledAt: serverTimestamp()
+        });
+      } else if (role === "guest") {
+        await update(roomRef, {
+          guestUid: null,
+          guest: null,
+          status: "WAITING_FOR_PLAYERS"
+        });
+      }
+    }
+
+    async function hostStartQuestionSelection(roomCode) {
+      const roomRef = ref(db, `rooms/${roomCode}`);
+      const snap = await get(roomRef);
+      if (!snap.exists()) throw new Error("Room no longer exists.");
+
+      const room = snap.val();
+      if (!room.guest || !room.host?.ready || !room.guest?.ready) {
+        throw new Error("Both players must join and mark Ready before starting.");
+      }
+
+      const matchRef = push(ref(db, "matches"));
+      const matchId = matchRef.key;
+
+      const matchData = {
+        matchId,
+        roomCode,
+        mode: "pvp",
+        state: "SELECTING_QUESTIONS",
+        createdAt: serverTimestamp(),
+        playerA: {
+          uid: room.host.uid,
+          displayName: room.host.displayName,
+          photoURL: room.host.photoURL,
+          selectionLocked: false,
+          selectedForOpponent: []
+        },
+        playerB: {
+          uid: room.guest.uid,
+          displayName: room.guest.displayName,
+          photoURL: room.guest.photoURL,
+          selectionLocked: false,
+          selectedForOpponent: []
+        }
+      };
+
+      await set(matchRef, matchData);
+      await update(roomRef, {
+        status: "SELECTING_QUESTIONS",
+        matchId
+      });
+
+      return matchId;
+    }
+
+    async function submitPvpQuestionSelection(matchId, playerRoleKey, selectedQuestionIds) {
+      const playerPath = `matches/${matchId}/${playerRoleKey}`;
+      await update(ref(db, playerPath), {
+        selectedForOpponent: selectedQuestionIds,
+        selectionLocked: true,
+        lockedAt: serverTimestamp()
+      });
+
+      const matchSnap = await get(ref(db, `matches/${matchId}`));
+      if (!matchSnap.exists()) return;
+      const match = matchSnap.val();
+
+      if (match.playerA?.selectionLocked && match.playerB?.selectionLocked) {
+        if (match.state === "SELECTING_QUESTIONS" || match.state === "WAITING_FOR_SELECTIONS") {
+          const now = quizEngine ? quizEngine.getServerNow() : Date.now();
+          await update(ref(db, `matches/${matchId}`), {
+            state: "IN_PROGRESS",
+            startAt: now,
+            deadlineAt: now + QUIZ_DURATION_MS
+          });
+        }
+      } else {
+        await update(ref(db, `matches/${matchId}`), {
+          state: "WAITING_FOR_SELECTIONS"
+        });
+      }
+    }
+
+    function subscribeToRoom(roomCode, onUpdate) {
+      const roomRef = ref(db, `rooms/${roomCode}`);
+      const listener = onValue(roomRef, (snap) => {
+        onUpdate(snap.exists() ? snap.val() : null);
+      });
+      return () => off(roomRef, "value", listener);
+    }
+
+    function subscribeToMatch(matchId, onUpdate) {
+      const matchRef = ref(db, `matches/${matchId}`);
+      const listener = onValue(matchRef, (snap) => {
+        onUpdate(snap.exists() ? snap.val() : null);
+      });
+      return () => off(matchRef, "value", listener);
+    }
+
+    // =========================================================================
+    // 7. QUESTION SELECTOR CONTROLLER (S08)
+    // =========================================================================
+    const REQUIRED_COUNT = 10;
+
+    class QuestionSelectorController {
+      constructor({ getQuestionBank, showToast: showToastFn, onConfirmSelection }) {
+        this.getQuestionBank = getQuestionBank;
+        this.showToast = showToastFn;
+        this.onConfirmSelection = onConfirmSelection;
+
+        this.selectedIds = new Set();
+        this.activeFilter = "ALL";
+        this.searchQuery = "";
+
+        this.chipsContainer = document.getElementById("category-chips");
+        this.searchInput = document.getElementById("question-search-input");
+        this.listContainer = document.getElementById("question-select-list");
+        this.counterText = document.getElementById("selected-counter-text");
+        this.statusIcon = document.getElementById("selected-status-icon");
+        this.confirmBtn = document.getElementById("btn-confirm-selection");
+        this.autoSelectBtn = document.getElementById("btn-auto-select");
+        this.clearBtn = document.getElementById("btn-clear-select");
+
+        this.bindEvents();
+      }
+
+      bindEvents() {
+        this.searchInput.addEventListener("input", (e) => {
+          this.searchQuery = e.target.value.trim().toLowerCase();
+          this.renderQuestionList();
+        });
+
+        this.autoSelectBtn.addEventListener("click", () => this.autoSelectRemaining());
+        this.clearBtn.addEventListener("click", () => {
+          this.selectedIds.clear();
+          this.updateSummaryUI();
+          this.renderQuestionList();
+        });
+
+        this.confirmBtn.addEventListener("click", async () => {
+          if (this.selectedIds.size !== REQUIRED_COUNT) return;
+          this.confirmBtn.disabled = true;
+          try {
+            await this.onConfirmSelection(Array.from(this.selectedIds));
+          } catch (err) {
+            console.error("Question confirmation failed:", err);
+            this.confirmBtn.disabled = false;
+            this.showToast(err?.message || "Could not lock selected questions.");
+          }
+        });
+      }
+
+      resetForNewMatch(opponentDisplayName = "your opponent") {
+        this.selectedIds.clear();
+        this.activeFilter = "ALL";
+        this.searchQuery = "";
+        this.searchInput.value = "";
+        document.getElementById("select-opp-name").textContent = opponentDisplayName;
+        this.renderCategoryChips();
+        this.renderQuestionList();
+        this.updateSummaryUI();
+      }
+
+      renderCategoryChips() {
+        const bank = this.getQuestionBank();
+        const categories = Array.from(new Set(bank.map(q => q.categoryId)));
+        const filters = ["ALL", "Old Testament", "New Testament", ...categories];
+
+        this.chipsContainer.innerHTML = filters.map(f => {
+          const label = f === "ALL" ? `All (${bank.length})` : f;
+          const isActive = f === this.activeFilter ? "active" : "";
+          return `<button type="button" class="chip-btn ${isActive}" data-filter="${escapeHtml(f)}">${escapeHtml(label)}</button>`;
+        }).join("");
+
+        this.chipsContainer.querySelectorAll(".chip-btn").forEach(btn => {
+          btn.addEventListener("click", () => {
+            this.activeFilter = btn.dataset.filter;
+            this.renderCategoryChips();
+            this.renderQuestionList();
+          });
+        });
+      }
+
+      getFilteredQuestions() {
+        const bank = this.getQuestionBank().filter(q => q.active !== false);
+        return bank.filter(q => {
+          const matchesFilter =
+            this.activeFilter === "ALL" ||
+            q.testament === this.activeFilter ||
+            q.categoryId === this.activeFilter;
+
+          if (!matchesFilter) return false;
+          if (!this.searchQuery) return true;
+
+          const hay = `${q.questionText} ${q.categoryId} ${(q.keywords || []).join(" ")}`.toLowerCase();
+          return hay.includes(this.searchQuery);
+        });
+      }
+
+      toggleQuestion(questionId) {
+        if (this.selectedIds.has(questionId)) {
+          this.selectedIds.delete(questionId);
+        } else {
+          if (this.selectedIds.size >= REQUIRED_COUNT) {
+            this.showToast("You have already selected 10 questions. Deselect one to swap.");
+            return;
+          }
+          this.selectedIds.add(questionId);
+        }
+        this.updateSummaryUI();
+        this.renderQuestionList();
+      }
+
+      autoSelectRemaining() {
+        const remainingNeeded = REQUIRED_COUNT - this.selectedIds.size;
+        if (remainingNeeded <= 0) {
+          this.showToast("All 10 slots are already filled!");
+          return;
+        }
+
+        let unselectedPool = this.getFilteredQuestions().filter(q => !this.selectedIds.has(q.questionId));
+        if (unselectedPool.length < remainingNeeded) {
+          unselectedPool = this.getQuestionBank().filter(q => q.active !== false && !this.selectedIds.has(q.questionId));
+        }
+
+        const shuffled = [...unselectedPool].sort(() => Math.random() - 0.5);
+        shuffled.slice(0, remainingNeeded).forEach(q => this.selectedIds.add(q.questionId));
+
+        this.updateSummaryUI();
+        this.renderQuestionList();
+        this.showToast(`Auto-selected ${remainingNeeded} question${remainingNeeded === 1 ? "" : "s"}!`);
+      }
+
+      updateSummaryUI() {
+        const count = this.selectedIds.size;
+        this.counterText.textContent = `${count}/${REQUIRED_COUNT}`;
+        if (count === REQUIRED_COUNT) {
+          this.statusIcon.textContent = "✓";
+          this.statusIcon.classList.add("ready");
+          this.confirmBtn.disabled = false;
+        } else {
+          this.statusIcon.textContent = String(count);
+          this.statusIcon.classList.remove("ready");
+          this.confirmBtn.disabled = true;
+        }
+      }
+
+      renderQuestionList() {
+        const list = this.getFilteredQuestions();
+        if (list.length === 0) {
+          this.listContainer.innerHTML = `<p class="empty-state">No questions match your filter/search.</p>`;
+          return;
+        }
+
+        this.listContainer.innerHTML = list.map(q => {
+          const isSelected = this.selectedIds.has(q.questionId);
+          return `
+            <div class="q-select-item ${isSelected ? "selected" : ""}" data-qid="${escapeHtml(q.questionId)}" role="option" aria-selected="${isSelected}">
+              <div class="q-item-left">
+                <span class="q-check">✓</span>
+                <span class="q-item-text">${escapeHtml(q.questionText)}</span>
+              </div>
+              <span class="q-item-meta">${escapeHtml(q.categoryId)}</span>
+            </div>
+          `;
+        }).join("");
+
+        this.listContainer.querySelectorAll(".q-select-item").forEach(row => {
+          row.addEventListener("click", () => this.toggleQuestion(row.dataset.qid));
+        });
+      }
+    }
+
+    // =========================================================================
+    // 8. QUIZ ENGINE CONTROLLER (S10, S11, S12)
+    // =========================================================================
+    const TIMER_WARNING_SECONDS = 30;
+
+    class QuizEngineController {
+      constructor({ getState, showScreen: showScreenFn, showToast: showToastFn, onMatchReadyForEvaluation }) {
+        this.getState = getState;
+        this.showScreen = showScreenFn;
+        this.showToast = showToastFn;
+        this.onMatchReadyForEvaluation = onMatchReadyForEvaluation;
+
+        this.questions = [];
+        this.responses = {};
+        this.currentIndex = 0;
+        this.deadlineAt = 0;
+        this.serverOffsetMs = 0;
+        this.timerInterval = null;
+        this.isSubmitted = false;
+
+        this.initServerTimeOffset();
+        this.bindEvents();
+      }
+
+      initServerTimeOffset() {
+        const offsetRef = ref(db, ".info/serverTimeOffset");
+        onValue(offsetRef, (snap) => {
+          this.serverOffsetMs = snap.val() || 0;
+        });
+      }
+
+      getServerNow() {
+        return Date.now() + this.serverOffsetMs;
+      }
+
+      bindEvents() {
+        const typedInput = document.getElementById("quiz-typed-input");
+        typedInput.addEventListener("input", (e) => {
+          const q = this.questions[this.currentIndex];
+          if (!q || this.isSubmitted) return;
+          this.responses[q.questionId].typedText = e.target.value;
+          this.renderNavStrip();
+          this.persistDraftToFirebase();
+        });
+
+        document.getElementById("btn-show-mcq").addEventListener("click", () => {
+          const q = this.questions[this.currentIndex];
+          if (!q || this.isSubmitted) return;
+          const resp = this.responses[q.questionId];
+          resp.mode = "mcq";
+          this.renderCurrentQuestion();
+          this.renderNavStrip();
+          this.persistDraftToFirebase();
+        });
+
+        document.getElementById("btn-mark-review").addEventListener("click", () => {
+          const q = this.questions[this.currentIndex];
+          if (!q || this.isSubmitted) return;
+          const resp = this.responses[q.questionId];
+          resp.markedForReview = !resp.markedForReview;
+          this.renderCurrentQuestion();
+          this.renderNavStrip();
+        });
+
+        document.getElementById("btn-quiz-prev").addEventListener("click", () => {
+          if (this.currentIndex > 0) {
+            this.currentIndex--;
+            this.renderCurrentQuestion();
+            this.renderNavStrip();
+          }
+        });
+
+        document.getElementById("btn-quiz-next").addEventListener("click", () => {
+          if (this.currentIndex < this.questions.length - 1) {
+            this.currentIndex++;
+            this.renderCurrentQuestion();
+            this.renderNavStrip();
+          }
+        });
+
+        document.getElementById("btn-quiz-submit-open").addEventListener("click", () => {
+          this.openSubmitConfirmationModal();
+        });
+
+        document.getElementById("btn-cancel-submit").addEventListener("click", () => {
+          document.getElementById("quiz-submit-modal").classList.add("hidden");
+        });
+
+        document.getElementById("btn-confirm-final-submit").addEventListener("click", async () => {
+          document.getElementById("quiz-submit-modal").classList.add("hidden");
+          await this.submitQuiz(false);
+        });
+      }
+
+      isQuestionAnswered(qId) {
+        const r = this.responses[qId];
+        if (!r) return false;
+        if (r.mode === "mcq") return typeof r.selectedOptionIndex === "number";
+        return (r.typedText || "").trim().length > 0;
+      }
+
+      async startQuizSession({ matchId, assignedQuestionIds, opponentName, startAt, deadlineAt }) {
+        const { questionBank, currentUser } = this.getState();
+        const bankMap = {};
+        questionBank.forEach(q => { bankMap[q.questionId] = q; });
+
+        this.questions = toIdList(assignedQuestionIds).map(id => bankMap[id]).filter(Boolean);
+        this.currentIndex = 0;
+        this.isSubmitted = false;
+
+        const now = this.getServerNow();
+        this.deadlineAt = deadlineAt || (now + QUIZ_DURATION_MS);
+
+        let existingVal = null;
+        try {
+          const viewRef = ref(db, `matches/${matchId}/playerViews/${currentUser.uid}`);
+          const existingSnap = await get(viewRef);
+          if (existingSnap.exists()) existingVal = existingSnap.val();
+        } catch (err) {
+          console.warn("Could not read saved quiz draft:", err);
+        }
+
+        const savedResponses = existingVal?.responses || {};
+
+        this.responses = {};
+        this.questions.forEach(q => {
+          const prev = savedResponses[q.questionId];
+          this.responses[q.questionId] = prev || {
+            questionId: q.questionId,
+            mode: "typed",
+            typedText: "",
+            selectedOptionIndex: null,
+            markedForReview: false
+          };
+        });
+
+        if (existingVal?.submitted) {
+          this.isSubmitted = true;
+          this.showScreen("screen-submitted");
+          this.startCountdownTimer();
+          return;
+        }
+
+        document.getElementById("quiz-opp-name").textContent = opponentName || "Opponent";
+        document.getElementById("quiz-submit-modal").classList.add("hidden");
+
+        this.renderNavStrip();
+        this.renderCurrentQuestion();
+        this.showScreen("screen-quiz");
+        this.startCountdownTimer();
+        await this.persistDraftToFirebase();
+      }
+
+      startCountdownTimer() {
+        if (this.timerInterval) clearInterval(this.timerInterval);
+
+        const timerPill = document.getElementById("quiz-timer-pill");
+        const timerText = document.getElementById("quiz-timer-text");
+        const subTimerText = document.getElementById("submitted-timer-text");
+
+        const tick = async () => {
+          const remainingMs = Math.max(0, this.deadlineAt - this.getServerNow());
+          const totalSeconds = Math.ceil(remainingMs / 1000);
+          const mins = String(Math.floor(totalSeconds / 60)).padStart(2, "0");
+          const secs = String(totalSeconds % 60).padStart(2, "0");
+          const formatted = `${mins}:${secs}`;
+
+          timerText.textContent = formatted;
+          if (subTimerText) subTimerText.textContent = formatted;
+
+          if (totalSeconds <= TIMER_WARNING_SECONDS && totalSeconds > 0) {
+            timerPill.classList.add("warning");
+          } else {
+            timerPill.classList.remove("warning");
+          }
+
+          if (remainingMs <= 0) {
+            clearInterval(this.timerInterval);
+            this.timerInterval = null;
+            if (!this.isSubmitted) {
+              this.showToast("Time is up! Auto-submitting your answers...");
+              await this.submitQuiz(true);
+            } else {
+              await this.onMatchReadyForEvaluation();
+            }
+          }
+        };
+
+        tick();
+        this.timerInterval = setInterval(tick, 1000);
+      }
+
+      stopTimer() {
+        if (this.timerInterval) {
+          clearInterval(this.timerInterval);
+          this.timerInterval = null;
+        }
+      }
+
+      renderNavStrip() {
+        const strip = document.getElementById("quiz-nav-strip");
+        strip.innerHTML = this.questions.map((q, idx) => {
+          const resp = this.responses[q.questionId];
+          const answered = this.isQuestionAnswered(q.questionId);
+          const isCurrent = idx === this.currentIndex;
+
+          let statusClass = "";
+          let statusIcon = "•";
+          if (resp?.markedForReview) {
+            statusClass = "review";
+            statusIcon = "⚑";
+          } else if (answered) {
+            statusClass = "answered";
+            statusIcon = "✓";
+          }
+
+          return `
+            <button
+              type="button"
+              class="q-nav-pill ${statusClass} ${isCurrent ? "current" : ""}"
+              data-idx="${idx}"
+              aria-label="Question ${idx + 1} (${answered ? "Answered" : "Unanswered"})"
+            >
+              <span>${idx + 1}</span>
+              <span class="q-pill-icon" aria-hidden="true">${statusIcon}</span>
+            </button>
+          `;
+        }).join("");
+
+        strip.querySelectorAll(".q-nav-pill").forEach(btn => {
+          btn.addEventListener("click", () => {
+            this.currentIndex = Number(btn.dataset.idx);
+            this.renderCurrentQuestion();
+            this.renderNavStrip();
+          });
+        });
+      }
+
+      renderCurrentQuestion() {
+        const q = this.questions[this.currentIndex];
+        if (!q) return;
+        const resp = this.responses[q.questionId];
+
+        document.getElementById("quiz-q-index").textContent = String(this.currentIndex + 1);
+        document.getElementById("quiz-q-category").textContent = q.categoryId;
+        document.getElementById("quiz-q-text").textContent = q.questionText;
+
+        const ptsBadge = document.getElementById("quiz-q-points-badge");
+        const typedPanel = document.getElementById("quiz-typed-panel");
+        const mcqPanel = document.getElementById("quiz-mcq-panel");
+
+        if (resp.mode === "mcq") {
+          ptsBadge.textContent = "MCQ Mode • Max 6 pts";
+          typedPanel.classList.add("hidden");
+          mcqPanel.classList.remove("hidden");
+          this.renderMcqOptions(q, resp);
+        } else {
+          ptsBadge.textContent = "Typed Mode • Max 10 pts";
+          typedPanel.classList.remove("hidden");
+          mcqPanel.classList.add("hidden");
+          const inputEl = document.getElementById("quiz-typed-input");
+          inputEl.value = resp.typedText || "";
+        }
+
+        const reviewBtn = document.getElementById("btn-mark-review");
+        if (resp.markedForReview) {
+          reviewBtn.textContent = "⚑ Marked for Review";
+          reviewBtn.classList.add("active-review");
+        } else {
+          reviewBtn.textContent = "⚑ Mark for Review";
+          reviewBtn.classList.remove("active-review");
+        }
+
+        document.getElementById("btn-quiz-prev").disabled = this.currentIndex === 0;
+        document.getElementById("btn-quiz-next").disabled = this.currentIndex === this.questions.length - 1;
+      }
+
+      renderMcqOptions(q, resp) {
+        const listEl = document.getElementById("quiz-mcq-list");
+        listEl.innerHTML = (q.mcqOptions || []).map((optText, idx) => {
+          const isSelected = resp.selectedOptionIndex === idx;
+          return `
+            <button
+              type="button"
+              class="mcq-option-btn ${isSelected ? "selected" : ""}"
+              data-opt-idx="${idx}"
+              role="radio"
+              aria-checked="${isSelected}"
+            >
+              <div class="mcq-left">
+                <span class="mcq-radio-circle">${isSelected ? "●" : ""}</span>
+                <span>${escapeHtml(optText)}</span>
+              </div>
+              <span class="mcq-check-badge" aria-hidden="true">✓</span>
+            </button>
+          `;
+        }).join("");
+
+        listEl.querySelectorAll(".mcq-option-btn").forEach(btn => {
+          btn.addEventListener("click", () => {
+            if (this.isSubmitted) return;
+            resp.selectedOptionIndex = Number(btn.dataset.optIdx);
+            this.renderMcqOptions(q, resp);
+            this.renderNavStrip();
+            this.persistDraftToFirebase();
+          });
+        });
+      }
+
+      openSubmitConfirmationModal() {
+        const total = this.questions.length;
+        const answeredCount = this.questions.filter(q => this.isQuestionAnswered(q.questionId)).length;
+        const unansweredCount = total - answeredCount;
+
+        const summaryEl = document.getElementById("submit-modal-summary");
+        if (unansweredCount === 0) {
+          summaryEl.textContent = `You have answered all ${total} questions! Ready to lock your answers?`;
+        } else {
+          summaryEl.textContent = `You have answered ${answeredCount} of ${total} questions (${unansweredCount} unanswered will be scored as 0).`;
+        }
+
+        document.getElementById("quiz-submit-modal").classList.remove("hidden");
+      }
+
+      async persistDraftToFirebase() {
+        const { activeMatch, currentUser } = this.getState();
+        if (!activeMatch?.matchId || !currentUser) return;
+        activeMatch.localResponses = this.responses;
+        try {
+          await update(ref(db, `matches/${activeMatch.matchId}/playerViews/${currentUser.uid}`), {
+            responses: this.responses,
+            updatedAt: serverTimestamp()
+          });
+        } catch {}
+      }
+
+      async submitQuiz(isAutoTimeout = false) {
+        if (this.isSubmitted) return;
+        this.isSubmitted = true;
+
+        const { activeMatch, currentUser } = this.getState();
+        if (!activeMatch?.matchId || !currentUser) {
+          this.isSubmitted = false;
+          return;
+        }
+
+        const matchId = activeMatch.matchId;
+        const uid = currentUser.uid;
+        activeMatch.localResponses = this.responses;
+
+        try {
+          // 1. Save player's responses (non-fatal in Bot mode if RTDB rules restrict path)
+          try {
+            await set(ref(db, `matches/${matchId}/playerViews/${uid}`), {
+              uid,
+              responses: this.responses,
+              submitted: true,
+              autoSubmittedOnTimeout: isAutoTimeout,
+              submittedAt: serverTimestamp()
+            });
+          } catch (err) {
+            if (activeMatch.mode !== "bot") throw err;
+            console.warn("Could not save playerView in Bot mode (continuing locally):", err);
+          }
+
+          // 2. Show S12 Submitted / Waiting Screen immediately
+          this.showScreen("screen-submitted");
+
+          if (activeMatch.mode === "bot") {
+            document.getElementById("submitted-waiting-text").textContent =
+              `Calculating scores against ${activeMatch.botProfile?.displayName || "Bot"}...`;
+            this.stopTimer();
+            try {
+              await update(ref(db, `matches/${matchId}`), {
+                state: "COMPLETED",
+                completedAt: serverTimestamp()
+              });
+            } catch (err) {
+              console.warn("Could not mark Bot match COMPLETED in RTDB:", err);
+            }
+            await this.onMatchReadyForEvaluation();
+            return;
+          }
+
+          // 3. Human Multiplayer: Mark playerA or playerB as submitted
+          const roleKey = activeMatch.playerRoleKey || "playerA";
+          await update(ref(db, `matches/${matchId}/${roleKey}`), {
+            quizSubmitted: true,
+            submittedAt: serverTimestamp()
+          });
+
+          const matchSnap = await get(ref(db, `matches/${matchId}`));
+          if (!matchSnap.exists()) return;
+          const match = matchSnap.val();
+
+          const bothSubmitted = !!(match.playerA?.quizSubmitted && match.playerB?.quizSubmitted);
+          if (bothSubmitted || isAutoTimeout) {
+            this.stopTimer();
+            await update(ref(db, `matches/${matchId}`), {
+              state: "COMPLETED",
+              completedAt: serverTimestamp()
+            });
+            await this.onMatchReadyForEvaluation();
+          } else {
+            const nextState = roleKey === "playerA" ? "PLAYER_A_SUBMITTED" : "PLAYER_B_SUBMITTED";
+            await update(ref(db, `matches/${matchId}`), { state: nextState });
+            document.getElementById("submitted-waiting-text").textContent =
+              `Waiting for ${activeMatch.opponentName || "your opponent"} to submit...`;
+          }
+        } catch (err) {
+          console.error("Quiz submission failed:", err);
+          this.isSubmitted = false;
+          this.showToast(err?.message || "Could not submit quiz. Check your connection or Firebase rules.");
+        }
+      }
+    }
+
+    // =========================================================================
+    // 9. EVALUATION, RESULTS (S13) & REVIEW ANSWERS (S14)
+    // =========================================================================
+    const DAILY_BIBLE_VERSES = [
+      { text: "“I can do all things through Christ who strengthens me.”", ref: "Philippians 4:13" },
+      { text: "“Your word is a lamp to my feet and a light to my path.”", ref: "Psalm 119:105" },
+      { text: "“The fear of the Lord is the beginning of knowledge.”", ref: "Proverbs 1:7" },
+      { text: "“Trust in the Lord with all your heart, and lean not on your own understanding.”", ref: "Proverbs 3:5" },
+      { text: "“Be strong and of good courage; do not be afraid, for the Lord your God is with you.”", ref: "Joshua 1:9" }
+    ];
+
+    function toIdList(val) {
+      if (Array.isArray(val)) return val;
+      if (val && typeof val === "object") return Object.values(val);
+      return [];
+    }
+
+    function escapeHtml(str) {
+      return String(str ?? "")
+        .replace(/&/g, "&amp;")
+        .replace(/</g, "&lt;")
+        .replace(/>/g, "&gt;")
+        .replace(/"/g, "&quot;")
+        .replace(/'/g, "&#39;");
+    }
+
+    function getLocalAnswerKeysMap() {
+      const map = {};
+      getBuiltInQuestionBank().forEach((q) => {
+        map[q.questionId] = {
+          questionId: q.questionId,
+          correctOptionIndex: q.correctOptionIndex,
+          correctAnswer: q.correctAnswer,
+          acceptedAnswers: q.acceptedAnswers
+        };
+      });
+      return map;
+    }
+
+    function playSoundEffect(type, userProfile) {
+      if (userProfile?.settings?.sfx === false) return;
+      try {
+        const AudioCtx = window.AudioContext || window.webkitAudioContext;
+        if (!AudioCtx) return;
+        const ctx = new AudioCtx();
+        const osc = ctx.createOscillator();
+        const gain = ctx.createGain();
+        osc.connect(gain);
+        gain.connect(ctx.destination);
+
+        const now = ctx.currentTime;
+        if (type === "win") {
+          osc.type = "triangle";
+          osc.frequency.setValueAtTime(523.25, now);
+          osc.frequency.setValueAtTime(659.25, now + 0.12);
+          osc.frequency.setValueAtTime(783.99, now + 0.24);
+          gain.gain.setValueAtTime(0.15, now);
+          gain.gain.exponentialRampToValueAtTime(0.001, now + 0.55);
+          osc.start(now);
+          osc.stop(now + 0.55);
+        } else if (type === "click") {
+          osc.type = "sine";
+          osc.frequency.setValueAtTime(600, now);
+          gain.gain.setValueAtTime(0.08, now);
+          gain.gain.exponentialRampToValueAtTime(0.001, now + 0.08);
+          osc.start(now);
+          osc.stop(now + 0.08);
+        }
+      } catch {}
+    }
+
+    function evaluatePlayerQuestionSet(assignedQuestionIds, responsesMap, publicQuestionsMap, answerKeysMap) {
+      let totalPoints = 0;
+      let typedCorrectCount = 0;
+      let mcqCorrectCount = 0;
+      let incorrectCount = 0;
+      let unansweredCount = 0;
+      const details = [];
+
+      for (const qId of toIdList(assignedQuestionIds)) {
+        const pubQ = publicQuestionsMap[qId];
+        const keyQ = answerKeysMap[qId];
+        const resp = responsesMap?.[qId] || { mode: "typed", typedText: "", selectedOptionIndex: null };
+
+        if (!pubQ || !keyQ) continue;
+
+        const mode = resp.mode === "mcq" ? "mcq" : "typed";
+        let isUnanswered = false;
+        let isCorrect = false;
+        let userAnswerDisplay = "No answer";
+        let pointsEarned = 0;
+
+        if (mode === "mcq") {
+          if (typeof resp.selectedOptionIndex !== "number") {
+            isUnanswered = true;
+          } else {
+            userAnswerDisplay = pubQ.mcqOptions?.[resp.selectedOptionIndex] || "Option";
+            isCorrect = resp.selectedOptionIndex === keyQ.correctOptionIndex;
+            if (isCorrect) {
+              pointsEarned = 6;
+              mcqCorrectCount++;
+            } else {
+              incorrectCount++;
+            }
+          }
+        } else {
+          const rawText = (resp.typedText || "").trim();
+          if (!rawText) {
+            isUnanswered = true;
+          } else {
+            userAnswerDisplay = rawText;
+            const evalRes = evaluateTypedAnswer(rawText, keyQ, true);
+            isCorrect = evalRes.isCorrect;
+            if (isCorrect) {
+              pointsEarned = 10;
+              typedCorrectCount++;
+            } else {
+              incorrectCount++;
+            }
+          }
+        }
+
+        if (isUnanswered) {
+          unansweredCount++;
+        }
+
+        totalPoints += pointsEarned;
+
+        details.push({
+          questionId: qId,
+          questionText: pubQ.questionText,
+          mode,
+          isUnanswered,
+          isCorrect,
+          userAnswerDisplay,
+          canonicalAnswer: keyQ.correctAnswer,
+          acceptedAnswers: keyQ.acceptedAnswers || [keyQ.correctAnswer],
+          pointsEarned
+        });
+      }
+
+      return {
+        totalPoints,
+        typedCorrectCount,
+        mcqCorrectCount,
+        incorrectCount,
+        unansweredCount,
+        details
+      };
+    }
+
+    async function finalizeAndRenderMatch({ matchId, activeMatch, currentUser, userProfile, questionBank }) {
+      // 1. Build lookup maps for public questions and answer keys (with built-in fallback)
+      const publicQuestionsMap = {};
+      (questionBank || []).forEach(q => { publicQuestionsMap[q.questionId] = q; });
+
+      let answerKeysMap = null;
+      try {
+        const keysSnap = await get(ref(db, "questionKeys"));
+        if (keysSnap.exists()) {
+          answerKeysMap = keysSnap.val();
+        }
+      } catch (err) {
+        console.warn("Could not read /questionKeys from RTDB, falling back to built-in keys:", err);
+      }
+      if (!answerKeysMap) {
+        answerKeysMap = getLocalAnswerKeysMap();
+      }
+
+      // 2. Load match record (with local fallback for Bot mode)
+      let match = null;
+      try {
+        const matchSnap = await get(ref(db, `matches/${matchId}`));
+        if (matchSnap.exists()) match = matchSnap.val();
+      } catch (err) {
+        console.warn("Could not read match record from RTDB:", err);
+      }
+
+      if (!match) {
+        if (activeMatch?.mode === "bot") {
+          const bot = activeMatch.botProfile || {};
+          match = {
+            matchId,
+            mode: "bot",
+            playerA: {
+              uid: currentUser.uid,
+              displayName: userProfile?.displayName || "You",
+              photoURL: userProfile?.photoURL || "",
+              selectedForOpponent: activeMatch.opponentQuestionIds || []
+            },
+            playerB: {
+              uid: bot.botId || "bot_opponent",
+              displayName: bot.displayName || "Bot",
+              photoURL: bot.avatar || "",
+              fixedDifficulty: bot.fixedDifficulty || "Medium",
+              selectedForOpponent: activeMatch.assignedQuestionIds || []
+            }
+          };
+        } else {
+          throw new Error("Match record not found.");
+        }
+      }
+
+      const myUid = currentUser.uid;
+      const isPlayerA = match.playerA?.uid === myUid;
+      const myMeta = isPlayerA ? match.playerA : match.playerB;
+      const oppMeta = isPlayerA ? match.playerB : match.playerA;
+
+      const myAssignedIds = toIdList(oppMeta?.selectedForOpponent || activeMatch?.assignedQuestionIds);
+      const oppAssignedIds = toIdList(myMeta?.selectedForOpponent || activeMatch?.opponentQuestionIds);
+
+      let myResponses = activeMatch?.localResponses || {};
+      try {
+        const myViewSnap = await get(ref(db, `matches/${matchId}/playerViews/${myUid}`));
+        if (myViewSnap.exists() && myViewSnap.val().responses) {
+          myResponses = myViewSnap.val().responses;
+        }
+      } catch (err) {
+        console.warn("Could not read my playerView from RTDB, using local responses:", err);
+      }
+
+      let oppResponses = {};
+      if (match.mode === "bot") {
+        let loadedBotResponses = false;
+        if (oppMeta?.uid) {
+          try {
+            const existingBotViewSnap = await get(ref(db, `matches/${matchId}/playerViews/${oppMeta.uid}`));
+            if (existingBotViewSnap.exists()) {
+              oppResponses = existingBotViewSnap.val().responses || {};
+              loadedBotResponses = true;
+            }
+          } catch (err) {
+            console.warn("Could not read bot playerView (will generate locally):", err);
+          }
+        }
+
+        if (!loadedBotResponses) {
+          const botGen = generateBotQuizResponses(
+            oppAssignedIds,
+            publicQuestionsMap,
+            answerKeysMap,
+            activeMatch?.botProfile || { fixedDifficulty: oppMeta?.fixedDifficulty || "Medium", accuracyRate: 0.72 }
+          );
+          oppResponses = botGen.responses;
+          if (oppMeta?.uid) {
+            try {
+              await set(ref(db, `matches/${matchId}/playerViews/${oppMeta.uid}`), {
+                uid: oppMeta.uid,
+                responses: oppResponses,
+                submitted: true,
+                submittedAt: serverTimestamp()
+              });
+            } catch (err) {
+              console.warn("Could not save bot playerView to RTDB (continuing locally):", err);
+            }
+          }
+        }
+      } else if (oppMeta?.uid) {
+        const oppViewSnap = await get(ref(db, `matches/${matchId}/playerViews/${oppMeta.uid}`));
+        oppResponses = oppViewSnap.exists() ? (oppViewSnap.val().responses || {}) : {};
+      }
+
+      // 3. Evaluate both players' question sets
+      const myEval = evaluatePlayerQuestionSet(myAssignedIds, myResponses, publicQuestionsMap, answerKeysMap);
+      const oppEval = evaluatePlayerQuestionSet(oppAssignedIds, oppResponses, publicQuestionsMap, answerKeysMap);
+
+      const outcome =
+        myEval.totalPoints > oppEval.totalPoints
+          ? "WIN"
+          : myEval.totalPoints < oppEval.totalPoints
+          ? "LOSS"
+          : "DRAW";
+
+      // 4. Populate S13 Match Results & S14 Review UI FIRST so results ALWAYS display
+      document.getElementById("res-my-avatar").src = myMeta?.photoURL || userProfile?.photoURL || "";
+      document.getElementById("res-my-name").textContent = myMeta?.displayName || userProfile?.displayName || "You";
+      document.getElementById("res-my-score").textContent = String(myEval.totalPoints);
+
+      document.getElementById("res-opp-avatar").src = oppMeta?.photoURL || activeMatch?.botProfile?.avatar || "";
+      document.getElementById("res-opp-name").textContent = oppMeta?.displayName || "Opponent";
+      document.getElementById("res-opp-score").textContent = String(oppEval.totalPoints);
+
+      const ribbonEl = document.getElementById("res-outcome-ribbon");
+      const trophyEl = document.getElementById("results-trophy-icon");
+      if (outcome === "WIN") {
+        ribbonEl.textContent = "You Win!";
+        ribbonEl.className = "outcome-ribbon win";
+        trophyEl.textContent = "🏆";
+        playSoundEffect("win", userProfile);
+      } else if (outcome === "DRAW") {
+        ribbonEl.textContent = "It's a Draw!";
+        ribbonEl.className = "outcome-ribbon draw";
+        trophyEl.textContent = "🤝";
+      } else {
+        ribbonEl.textContent = `${oppMeta?.displayName || "Opponent"} Wins`;
+        ribbonEl.className = "outcome-ribbon loss";
+        trophyEl.textContent = "🛡️";
+      }
+
+      document.getElementById("bd-typed-correct").textContent = String(myEval.typedCorrectCount);
+      document.getElementById("bd-mcq-correct").textContent = String(myEval.mcqCorrectCount);
+      document.getElementById("bd-incorrect").textContent = String(myEval.incorrectCount);
+      document.getElementById("bd-unanswered").textContent = String(myEval.unansweredCount);
+
+      renderReviewAnswersScreen(myEval.details);
+
+      // 5. Persist results & aggregate stats (non-blocking if a rule restricts a path)
+      try {
+        await update(ref(db, `matches/${matchId}/results/${myUid}`), {
+          uid: myUid,
+          totalPoints: myEval.totalPoints,
+          opponentPoints: oppEval.totalPoints,
+          outcome,
+          typedCorrectCount: myEval.typedCorrectCount,
+          mcqCorrectCount: myEval.mcqCorrectCount,
+          incorrectCount: myEval.incorrectCount,
+          unansweredCount: myEval.unansweredCount,
+          evaluatedAt: serverTimestamp()
+        });
+      } catch (err) {
+        console.warn("Could not persist match results summary:", err);
+      }
+
+      try {
+        const userMatchRef = ref(db, `userMatches/${myUid}/${matchId}`);
+        const userMatchSnap = await get(userMatchRef);
+        if (!userMatchSnap.exists()) {
+          await set(userMatchRef, {
+            matchId,
+            mode: match.mode,
+            opponentName: oppMeta?.displayName || "Opponent",
+            myScore: myEval.totalPoints,
+            oppScore: oppEval.totalPoints,
+            outcome,
+            completedAt: Date.now()
+          });
+
+          const prevStats = userProfile.stats || { totalMatches: 0, wins: 0, losses: 0, draws: 0, totalPoints: 0 };
+          const updatedStats = {
+            totalMatches: (prevStats.totalMatches || 0) + 1,
+            wins: (prevStats.wins || 0) + (outcome === "WIN" ? 1 : 0),
+            losses: (prevStats.losses || 0) + (outcome === "LOSS" ? 1 : 0),
+            draws: (prevStats.draws || 0) + (outcome === "DRAW" ? 1 : 0),
+            totalPoints: (prevStats.totalPoints || 0) + myEval.totalPoints
+          };
+          userProfile.stats = updatedStats;
+          await update(ref(db, `users/${myUid}/stats`), updatedStats);
+        }
+      } catch (err) {
+        console.warn("Could not persist match history or stats:", err);
+      }
+    }
+
+    function renderReviewAnswersScreen(detailsList) {
+      const container = document.getElementById("review-answers-list");
+      container.innerHTML = detailsList.map((item, idx) => {
+        const rowStateClass = item.isCorrect ? "correct" : "wrong";
+        const ansStateClass = item.isCorrect ? "ok" : "bad";
+        const icon = item.isCorrect ? "✓" : "✗";
+        const modeLabel = item.mode === "mcq" ? "MCQ Mode (max 6)" : "Typed Mode (max 10)";
+
+        return `
+          <div class="review-row ${rowStateClass}">
+            <div>
+              <div class="rev-q-title">${idx + 1}. ${escapeHtml(item.questionText)}</div>
+              <span class="rev-mode-tag">${modeLabel}</span>
+            </div>
+            <div class="rev-user-ans ${ansStateClass}">
+              <span>${icon}</span> ${escapeHtml(item.userAnswerDisplay)}
+            </div>
+            <div class="rev-canon-ans">
+              ${escapeHtml(item.canonicalAnswer)}
+            </div>
+            <div class="rev-pts-badge">
+              +${item.pointsEarned}
+            </div>
+          </div>
+        `;
+      }).join("");
+
+      const dayIndex = Math.floor(Date.now() / 86400000) % DAILY_BIBLE_VERSES.length;
+      const verse = DAILY_BIBLE_VERSES[dayIndex];
+      document.getElementById("daily-verse-text").textContent = verse.text;
+      document.getElementById("daily-verse-ref").textContent = verse.ref;
+    }
+
+    // =========================================================================
+    // 10. MAIN APPLICATION CONTROLLER & ROUTING
+    // =========================================================================
+    const state = {
+      currentUser: null,
+      userProfile: null,
+      questionBank: [],
+      botRoster: [],
+      lastBotId: null,
+      activeMatch: null,
+      roomUnsub: null,
+      matchUnsub: null,
+      quizLaunchedForMatchId: null,
+      authMode: "login"
+    };
+
+    let questionSelector = null;
+    let quizEngine = null;
+
+    function showScreen(screenId) {
+      document.querySelectorAll(".screen").forEach((s) => s.classList.remove("active"));
+      const target = document.getElementById(screenId);
+      if (target) target.classList.add("active");
+    }
+
+    function showToast(message) {
+      const container = document.getElementById("toast-container");
+      if (!container) return;
+      const toast = document.createElement("div");
+      toast.className = "toast";
+      toast.textContent = message;
+      container.appendChild(toast);
+      setTimeout(() => toast.remove(), 3200);
+    }
+
+    function cleanupActiveMatchState() {
+      if (state.roomUnsub) {
+        state.roomUnsub();
+        state.roomUnsub = null;
+      }
+      if (state.matchUnsub) {
+        state.matchUnsub();
+        state.matchUnsub = null;
+      }
+      if (quizEngine) {
+        quizEngine.stopTimer();
+      }
+      state.activeMatch = null;
+      state.quizLaunchedForMatchId = null;
+    }
+
+    function populateDashboard(profile) {
+      if (!profile) return;
+      document.getElementById("dash-avatar").src = profile.photoURL;
+      document.getElementById("dash-username").textContent = profile.displayName;
+      const total = profile.stats?.totalMatches || 0;
+      document.getElementById("dash-subtitle").textContent =
+        total === 0 ? "New Challenger" : `${total} Match${total === 1 ? "" : "es"} Played`;
+
+      const settings = profile.settings || { sfx: true, bgm: false, language: "bilingual" };
+      document.getElementById("set-sfx").checked = !!settings.sfx;
+      document.getElementById("set-bgm").checked = !!settings.bgm;
+      document.getElementById("set-lang").value = settings.language || "bilingual";
+    }
+
+    function setupAuthUI() {
+      const tabLogin = document.getElementById("tab-login");
+      const tabRegister = document.getElementById("tab-register");
+      const nameWrap = document.getElementById("field-name-wrap");
+      const submitBtn = document.getElementById("btn-auth-submit");
+      const errorEl = document.getElementById("auth-error-text");
+      const passInput = document.getElementById("auth-password");
+
+      function setAuthMode(mode) {
+        state.authMode = mode;
+        errorEl.classList.add("hidden");
+        if (mode === "login") {
+          tabLogin.classList.add("active");
+          tabLogin.setAttribute("aria-selected", "true");
+          tabRegister.classList.remove("active");
+          tabRegister.setAttribute("aria-selected", "false");
+          nameWrap.classList.add("hidden");
+          submitBtn.textContent = "Sign In";
+        } else {
+          tabRegister.classList.add("active");
+          tabRegister.setAttribute("aria-selected", "true");
+          tabLogin.classList.remove("active");
+          tabLogin.setAttribute("aria-selected", "false");
+          nameWrap.classList.remove("hidden");
+          submitBtn.textContent = "Create Account";
+        }
+      }
+
+      tabLogin.addEventListener("click", () => setAuthMode("login"));
+      tabRegister.addEventListener("click", () => setAuthMode("register"));
+
+      document.getElementById("btn-toggle-pass").addEventListener("click", () => {
+        passInput.type = passInput.type === "password" ? "text" : "password";
+      });
+
+      document.getElementById("btn-google-signin").addEventListener("click", async (e) => {
+        const btn = e.currentTarget;
+        btn.disabled = true;
+        errorEl.classList.add("hidden");
+        try {
+          await loginWithGoogle();
+        } catch (err) {
+          errorEl.textContent = formatAuthError(err);
+          errorEl.classList.remove("hidden");
+        } finally {
+          btn.disabled = false;
+        }
+      });
+
+      document.getElementById("auth-form").addEventListener("submit", async (e) => {
+        e.preventDefault();
+        errorEl.classList.add("hidden");
+        const email = document.getElementById("auth-email").value.trim();
+        const password = passInput.value;
+        const name = document.getElementById("auth-name").value.trim();
+
+        if (!email || !password) {
+          errorEl.textContent = "Please enter both email and password.";
+          errorEl.classList.remove("hidden");
+          return;
+        }
+
+        submitBtn.disabled = true;
+        try {
+          if (state.authMode === "register") {
+            if (!name) throw new Error("Please enter a display name.");
+            await registerWithEmail(name, email, password);
+          } else {
+            await loginWithEmail(email, password);
+          }
+        } catch (err) {
+          errorEl.textContent = formatAuthError(err);
+          errorEl.classList.remove("hidden");
+        } finally {
+          submitBtn.disabled = false;
+        }
+      });
+    }
+
+    async function startBotFlow() {
+      try {
+        cleanupActiveMatchState();
+        if (state.botRoster.length === 0) {
+          state.botRoster = await ensureBotsSeeded();
+        }
+        const bot = selectRandomBot(state.botRoster, state.lastBotId);
+        state.lastBotId = bot.botId;
+        state.activeMatch = {
+          mode: "bot",
+          botProfile: bot,
+          opponentName: bot.displayName,
+          evaluated: false
+        };
+
+        document.getElementById("bot-intro-avatar").src = bot.avatar;
+        document.getElementById("bot-intro-name").textContent = bot.displayName;
+        document.getElementById("bot-intro-desc").textContent = bot.personality;
+
+        const diffEl = document.getElementById("bot-intro-diff");
+        diffEl.textContent = bot.fixedDifficulty;
+        diffEl.className = `diff-badge diff-${bot.fixedDifficulty.toLowerCase()}`;
+
+        playSoundEffect("click", state.userProfile);
+        showScreen("screen-bot-intro");
+      } catch (err) {
+        showToast(err.message || "Could not load bot roster.");
+      }
+    }
+
+    async function handleConfirmQuestions(humanSelectedIds) {
+      playSoundEffect("click", state.userProfile);
+      showScreen("screen-selection-locked");
+
+      if (state.activeMatch?.mode === "bot") {
+        const bot = state.activeMatch.botProfile;
+        document.getElementById("selection-waiting-msg").textContent =
+          `${bot.displayName} is locking 10 questions for you...`;
+
+        const botSelectedIds = selectBotQuestionsForHuman(state.questionBank, 10);
+        const matchRef = push(ref(db, "matches"));
+        const matchId = matchRef.key;
+        const uid = state.currentUser.uid;
+        const now = quizEngine ? quizEngine.getServerNow() : Date.now();
+        const deadlineAt = now + QUIZ_DURATION_MS;
+
+        const matchData = {
+          matchId,
+          mode: "bot",
+          state: "IN_PROGRESS",
+          createdAt: serverTimestamp(),
+          startAt: now,
+          deadlineAt,
+          playerA: {
+            uid,
+            displayName: state.userProfile.displayName,
+            photoURL: state.userProfile.photoURL,
+            selectedForOpponent: humanSelectedIds,
+            selectionLocked: true
+          },
+          playerB: {
+            uid: bot.botId,
+            displayName: bot.displayName,
+            photoURL: bot.avatar,
+            fixedDifficulty: bot.fixedDifficulty,
+            selectedForOpponent: botSelectedIds,
+            selectionLocked: true
+          }
+        };
+
+        try {
+          await set(matchRef, matchData);
+        } catch (err) {
+          console.warn("Could not write bot match record to RTDB (running match locally):", err);
+        }
+
+        state.activeMatch.matchId = matchId;
+        state.activeMatch.assignedQuestionIds = botSelectedIds;
+        state.activeMatch.opponentQuestionIds = humanSelectedIds;
+        state.activeMatch.startAt = now;
+        state.activeMatch.deadlineAt = deadlineAt;
+
+        state.quizLaunchedForMatchId = matchId;
+        await quizEngine.startQuizSession({
+          matchId,
+          assignedQuestionIds: botSelectedIds,
+          opponentName: bot.displayName,
+          startAt: now,
+          deadlineAt
+        });
+      } else if (state.activeMatch?.mode === "pvp") {
+        document.getElementById("selection-waiting-msg").textContent =
+          `Waiting for ${state.activeMatch.opponentName || "your opponent"} to lock their 10 questions...`;
+        await submitPvpQuestionSelection(
+          state.activeMatch.matchId,
+          state.activeMatch.playerRoleKey,
+          humanSelectedIds
+        );
+      }
+    }
+
+    function setupMultiplayerUI() {
+      const tabCreate = document.getElementById("tab-mp-create");
+      const tabJoin = document.getElementById("tab-mp-join");
+      const panelCreate = document.getElementById("panel-mp-create");
+      const panelJoin = document.getElementById("panel-mp-join");
+      const codeTextEl = document.getElementById("generated-room-code");
+      const enterLobbyBtn = document.getElementById("btn-enter-created-lobby");
+      const qrWrap = document.getElementById("room-qr-wrap");
+      const joinErrorEl = document.getElementById("join-room-error");
+
+      function switchMpTab(mode) {
+        joinErrorEl.classList.add("hidden");
+        if (mode === "create") {
+          tabCreate.classList.add("active");
+          tabCreate.setAttribute("aria-selected", "true");
+          tabJoin.classList.remove("active");
+          tabJoin.setAttribute("aria-selected", "false");
+          panelCreate.classList.remove("hidden");
+          panelJoin.classList.add("hidden");
+        } else {
+          tabJoin.classList.add("active");
+          tabJoin.setAttribute("aria-selected", "true");
+          tabCreate.classList.remove("active");
+          tabCreate.setAttribute("aria-selected", "false");
+          panelJoin.classList.remove("hidden");
+          panelCreate.classList.add("hidden");
+        }
+      }
+
+      tabCreate.addEventListener("click", () => {
+        switchMpTab("create");
+        if (!state.activeMatch?.roomCode) {
+          openMultiplayerScreen("create");
+        }
+      });
+      tabJoin.addEventListener("click", () => switchMpTab("join"));
+
+      async function openMultiplayerScreen(initialTab = "create") {
+        cleanupActiveMatchState();
+        showScreen("screen-multiplayer");
+        switchMpTab(initialTab);
+
+        if (initialTab === "create") {
+          codeTextEl.textContent = "......";
+          enterLobbyBtn.disabled = true;
+          qrWrap.innerHTML = `<span class="muted-text sm">Creating room...</span>`;
+          try {
+            const roomData = await createPrivateRoom(state.userProfile);
+            state.activeMatch = {
+              mode: "pvp",
+              roomCode: roomData.roomCode,
+              role: "host",
+              playerRoleKey: "playerA",
+              evaluated: false
+            };
+            codeTextEl.textContent = roomData.roomCode;
+            enterLobbyBtn.disabled = false;
+
+            const inviteUrl = `${window.location.origin}${window.location.pathname}?room=${roomData.roomCode}`;
+            const qrApiUrl = `https://api.qrserver.com/v1/create-qr-code/?size=150x150&data=${encodeURIComponent(inviteUrl)}`;
+            qrWrap.innerHTML = `<img src="${qrApiUrl}" alt="QR Code for room ${roomData.roomCode}" />`;
+          } catch (err) {
+            showToast(err.message || "Failed to create room.");
+          }
+        }
+      }
+
+      document.getElementById("btn-mode-pvp").addEventListener("click", () => openMultiplayerScreen("create"));
+
+      const copyCurrentCode = async () => {
+        const code = state.activeMatch?.roomCode;
+        if (!code) return;
+        await navigator.clipboard.writeText(code);
+        showToast(`Room code ${code} copied!`);
+      };
+
+      document.getElementById("btn-copy-code").addEventListener("click", copyCurrentCode);
+      document.getElementById("btn-lobby-copy").addEventListener("click", copyCurrentCode);
+
+      document.getElementById("btn-share-room").addEventListener("click", async () => {
+        const code = state.activeMatch?.roomCode;
+        if (!code) return;
+        const inviteUrl = `${window.location.origin}${window.location.pathname}?room=${code}`;
+        if (navigator.share) {
+          try {
+            await navigator.share({
+              title: "Bible Quiz Duel",
+              text: `Join my Bible Quiz Duel room with code: ${code}`,
+              url: inviteUrl
+            });
+            return;
+          } catch {}
+        }
+        await navigator.clipboard.writeText(inviteUrl);
+        showToast("Invite link copied to clipboard!");
+      });
+
+      enterLobbyBtn.addEventListener("click", () => {
+        if (!state.activeMatch?.roomCode) return;
+        enterRoomLobby(state.activeMatch.roomCode, "host");
+      });
+
+      document.getElementById("form-join-room").addEventListener("submit", async (e) => {
+        e.preventDefault();
+        joinErrorEl.classList.add("hidden");
+        const inputCode = document.getElementById("input-join-code").value.trim().toUpperCase();
+        const submitBtn = document.getElementById("btn-submit-join");
+        submitBtn.disabled = true;
+
+        try {
+          const { roomCode, role } = await joinPrivateRoom(inputCode, state.userProfile);
+          state.activeMatch = {
+            mode: "pvp",
+            roomCode,
+            role,
+            playerRoleKey: role === "host" ? "playerA" : "playerB",
+            evaluated: false
+          };
+          enterRoomLobby(roomCode, role);
+        } catch (err) {
+          joinErrorEl.textContent = err.message;
+          joinErrorEl.classList.remove("hidden");
+        } finally {
+          submitBtn.disabled = false;
+        }
+      });
+
+      document.getElementById("btn-toggle-ready").addEventListener("click", async () => {
+        if (!state.activeMatch?.roomCode || !state.activeMatch?.latestRoom) return;
+        const { roomCode, role, latestRoom } = state.activeMatch;
+        const currentReady = role === "host" ? latestRoom.host?.ready : latestRoom.guest?.ready;
+        await toggleLobbyReady(roomCode, role, !!currentReady);
+      });
+
+      document.getElementById("btn-host-start-match").addEventListener("click", async (e) => {
+        const btn = e.currentTarget;
+        btn.disabled = true;
+        try {
+          await hostStartQuestionSelection(state.activeMatch.roomCode);
+        } catch (err) {
+          showToast(err.message || "Could not start match.");
+          btn.disabled = false;
+        }
+      });
+
+      const handleLeaveLobby = async () => {
+        const code = state.activeMatch?.roomCode;
+        const role = state.activeMatch?.role;
+        cleanupActiveMatchState();
+        if (code) {
+          await leaveRoomLobby(code, role);
+        }
+        showScreen("screen-dashboard");
+      };
+
+      document.getElementById("btn-leave-room").addEventListener("click", handleLeaveLobby);
+      document.getElementById("btn-leave-lobby-top").addEventListener("click", handleLeaveLobby);
+    }
+
+    function enterRoomLobby(roomCode, role) {
+      if (state.roomUnsub) state.roomUnsub();
+      showScreen("screen-lobby");
+      document.getElementById("lobby-room-code").textContent = roomCode;
+
+      state.roomUnsub = subscribeToRoom(roomCode, (room) => {
+        if (!room || !state.activeMatch) return;
+        state.activeMatch.latestRoom = room;
+
+        if (room.status === "CANCELLED") {
+          cleanupActiveMatchState();
+          showToast("The host closed the room.");
+          showScreen("screen-dashboard");
+          return;
+        }
+
+        if (room.status === "SELECTING_QUESTIONS" && room.matchId) {
+          if (state.roomUnsub) {
+            state.roomUnsub();
+            state.roomUnsub = null;
+          }
+          state.activeMatch.matchId = room.matchId;
+          const oppName = role === "host" ? room.guest?.displayName : room.host?.displayName;
+          state.activeMatch.opponentName = oppName || "Opponent";
+          questionSelector.resetForNewMatch(state.activeMatch.opponentName);
+          showScreen("screen-select-questions");
+          listenToPvpMatchProgress(room.matchId);
+          return;
+        }
+
+        if (room.host) {
+          document.getElementById("lobby-host-avatar").src = room.host.photoURL;
+          document.getElementById("lobby-host-name").textContent = room.host.displayName;
+          const hostReadyEl = document.getElementById("lobby-host-ready");
+          const isHostReady = room.host.ready && room.host.connected !== false;
+          hostReadyEl.textContent =
+            room.host.connected === false ? "Reconnecting..." : isHostReady ? "✓ Ready" : "Not Ready";
+          hostReadyEl.className = `ready-pill ${isHostReady ? "ready" : "waiting"}`;
+        }
+
+        const guestEmptyEl = document.getElementById("lobby-guest-empty");
+        const guestAvatarEl = document.getElementById("lobby-guest-avatar");
+        const guestNameEl = document.getElementById("lobby-guest-name");
+        const guestReadyEl = document.getElementById("lobby-guest-ready");
+
+        if (room.guest) {
+          guestEmptyEl.classList.add("hidden");
+          guestAvatarEl.src = room.guest.photoURL;
+          guestAvatarEl.classList.remove("hidden");
+          guestNameEl.textContent = room.guest.displayName;
+          const isGuestReady = room.guest.ready && room.guest.connected !== false;
+          guestReadyEl.textContent =
+            room.guest.connected === false ? "Reconnecting..." : isGuestReady ? "✓ Ready" : "Not Ready";
+          guestReadyEl.className = `ready-pill ${isGuestReady ? "ready" : "waiting"}`;
+        } else {
+          guestEmptyEl.classList.remove("hidden");
+          guestAvatarEl.classList.add("hidden");
+          guestNameEl.textContent = "Waiting...";
+          guestReadyEl.textContent = "Not Joined";
+          guestReadyEl.className = "ready-pill waiting";
+        }
+
+        const bothReady = !!(
+          room.host?.ready &&
+          room.guest?.ready &&
+          room.host?.connected !== false &&
+          room.guest?.connected !== false
+        );
+        document.getElementById("lobby-status-heading").textContent =
+          !room.guest
+            ? "Waiting for opponent..."
+            : bothReady
+            ? "Both players ready!"
+            : "Waiting for players to mark ready...";
+
+        const startBtn = document.getElementById("btn-host-start-match");
+        if (role === "host") {
+          startBtn.classList.remove("hidden");
+          startBtn.disabled = !bothReady;
+        } else {
+          startBtn.classList.add("hidden");
+        }
+      });
+    }
+
+    function listenToPvpMatchProgress(matchId) {
+      if (state.matchUnsub) state.matchUnsub();
+      state.matchUnsub = subscribeToMatch(matchId, async (match) => {
+        if (!match || !state.activeMatch) return;
+        state.activeMatch.latestMatch = match;
+
+        const myRoleKey = state.activeMatch.playerRoleKey;
+        const oppRoleKey = myRoleKey === "playerA" ? "playerB" : "playerA";
+
+        if (
+          (match.state === "IN_PROGRESS" ||
+            match.state === "PLAYER_A_SUBMITTED" ||
+            match.state === "PLAYER_B_SUBMITTED") &&
+          match.startAt &&
+          state.quizLaunchedForMatchId !== matchId
+        ) {
+          state.quizLaunchedForMatchId = matchId;
+          const assignedIds = toIdList(match[oppRoleKey]?.selectedForOpponent);
+          const opponentIds = toIdList(match[myRoleKey]?.selectedForOpponent);
+
+          state.activeMatch.assignedQuestionIds = assignedIds;
+          state.activeMatch.opponentQuestionIds = opponentIds;
+          state.activeMatch.startAt = match.startAt;
+          state.activeMatch.deadlineAt = match.deadlineAt;
+
+          await quizEngine.startQuizSession({
+            matchId,
+            assignedQuestionIds: assignedIds,
+            opponentName: match[oppRoleKey]?.displayName || "Opponent",
+            startAt: match.startAt,
+            deadlineAt: match.deadlineAt
+          });
+        }
+
+        if (match.state === "COMPLETED") {
+          quizEngine.stopTimer();
+          await handleMatchEvaluation();
+        }
+      });
+    }
+
+    async function handleMatchEvaluation() {
+      if (!state.activeMatch?.matchId || state.activeMatch.evaluated) return;
+      state.activeMatch.evaluated = true;
+
+      try {
+        await finalizeAndRenderMatch({
+          matchId: state.activeMatch.matchId,
+          activeMatch: state.activeMatch,
+          currentUser: state.currentUser,
+          userProfile: state.userProfile,
+          questionBank: state.questionBank
+        });
+        populateDashboard(state.userProfile);
+        showScreen("screen-results");
+      } catch (err) {
+        console.error("Evaluation failed:", err);
+        state.activeMatch.evaluated = false;
+        showToast(err.message || "Error calculating match results.");
+      }
+    }
+
+    function checkUrlRoomInvite() {
+      const params = new URLSearchParams(window.location.search);
+      const invitedCode = params.get("room");
+      if (invitedCode && invitedCode.trim().length === 6) {
+        showScreen("screen-multiplayer");
+        document.getElementById("tab-mp-join").click();
+        document.getElementById("input-join-code").value = invitedCode.trim().toUpperCase();
+        window.history.replaceState({}, document.title, window.location.pathname);
+      }
+    }
+
+    function setupNavigation() {
+      document.querySelectorAll("[data-back]").forEach((btn) => {
+        btn.addEventListener("click", () => {
+          playSoundEffect("click", state.userProfile);
+          showScreen(btn.dataset.back);
+        });
+      });
+
+      const openStats = async () => {
+        if (!state.userProfile) return;
+        playSoundEffect("click", state.userProfile);
+        renderStatsScreen(state.userProfile);
+        showScreen("screen-stats");
+        await loadMatchHistory(state.currentUser.uid);
+      };
+
+      document.getElementById("btn-open-profile").addEventListener("click", openStats);
+      document.getElementById("btn-nav-stats").addEventListener("click", openStats);
+      document.getElementById("btn-tile-stats").addEventListener("click", openStats);
+
+      const openSettings = () => {
+        playSoundEffect("click", state.userProfile);
+        showScreen("screen-settings");
+      };
+      document.getElementById("btn-nav-settings").addEventListener("click", openSettings);
+      document.getElementById("btn-tile-settings").addEventListener("click", openSettings);
+
+      document.getElementById("btn-logout").addEventListener("click", async () => {
+        cleanupActiveMatchState();
+        await logoutUser();
+        showToast("Logged out");
+      });
+
+      document.getElementById("btn-play-bot").addEventListener("click", startBotFlow);
+      document.getElementById("btn-mode-bot").addEventListener("click", startBotFlow);
+      document.getElementById("btn-play-pvp").addEventListener("click", () => {
+        playSoundEffect("click", state.userProfile);
+        showScreen("screen-mode");
+      });
+
+      document.getElementById("btn-start-bot-select").addEventListener("click", () => {
+        playSoundEffect("click", state.userProfile);
+        const oppName = state.activeMatch?.botProfile?.displayName || "Bot";
+        questionSelector.resetForNewMatch(oppName);
+        showScreen("screen-select-questions");
+      });
+
+      document.getElementById("btn-leave-selection").addEventListener("click", () => {
+        cleanupActiveMatchState();
+        showScreen("screen-dashboard");
+      });
+
+      document.getElementById("btn-view-review").addEventListener("click", () => {
+        playSoundEffect("click", state.userProfile);
+        showScreen("screen-review");
+      });
+
+      document.getElementById("btn-back-to-results").addEventListener("click", () => {
+        playSoundEffect("click", state.userProfile);
+        showScreen("screen-results");
+      });
+
+      document.getElementById("btn-results-home").addEventListener("click", () => {
+        playSoundEffect("click", state.userProfile);
+        cleanupActiveMatchState();
+        showScreen("screen-dashboard");
+      });
+
+      document.getElementById("btn-play-again").addEventListener("click", () => {
+        const lastMode = state.activeMatch?.mode;
+        cleanupActiveMatchState();
+        if (lastMode === "bot") {
+          startBotFlow();
+        } else {
+          showScreen("screen-mode");
+        }
+      });
+    }
+
+    function monitorConnection() {
+      const connectedRef = ref(db, ".info/connected");
+      const banner = document.getElementById("offline-banner");
+      onValue(connectedRef, (snap) => {
+        if (snap.val() === false && state.currentUser) {
+          banner.classList.remove("hidden");
+        } else {
+          banner.classList.add("hidden");
+        }
+      });
+    }
+
+    function init() {
+      questionSelector = new QuestionSelectorController({
+        getQuestionBank: () => state.questionBank,
+        showToast,
+        onConfirmSelection: async (selectedIds) => {
+          await handleConfirmQuestions(selectedIds);
+        }
+      });
+
+      quizEngine = new QuizEngineController({
+        getState: () => state,
+        showScreen,
+        showToast,
+        onMatchReadyForEvaluation: handleMatchEvaluation
+      });
+
+      setupAuthUI();
+      setupNavigation();
+      setupMultiplayerUI();
+      bindSettingsControls(() => state, showToast);
+      monitorConnection();
+
+      onAuthStateChanged(auth, async (user) => {
+        if (user) {
+          try {
+            state.currentUser = user;
+            state.userProfile = await ensureUserProfile(user);
+            state.questionBank = await ensureQuestionBankSeeded();
+            populateDashboard(state.userProfile);
+            showScreen("screen-dashboard");
+            checkUrlRoomInvite();
+          } catch (err) {
+            document.getElementById("splash-loader").classList.add("hidden");
+            document.getElementById("splash-error").classList.remove("hidden");
+            document.getElementById("splash-error-msg").textContent =
+              err?.message || "Could not load your player profile. Check your Firebase Realtime Database rules.";
+          }
+        } else {
+          cleanupActiveMatchState();
+          state.currentUser = null;
+          state.userProfile = null;
+          showScreen("screen-auth");
+        }
+      });
+
+      document.getElementById("btn-retry-init").addEventListener("click", () => {
+        window.location.reload();
+      });
+    }
+
+    init();
+  </script>
+</body>
+</html>
